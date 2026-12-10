@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP NASTRO 1.0 · Manual</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Tape machine with console EQ and compressor · AU / VST3 plug-in</div>
+<div class="s">Seven machines calibrated on measurements of tape machines · three speeds and three tape formulas · Drive, Bias, wow &amp; flutter and hiss · EQ and compressor before or after the tape · up to 16 channels (7.1.4)</div>
+<span class="v">VERSION 1.0 · USER MANUAL</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open source software (GNU AGPL-3.0-only)<br>macOS 11 or later (Apple Silicon and Intel): Audio Unit and VST3 · Windows 10 / 11 and Linux 64-bit: VST3 (Beta)</div>
+</section>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li>1. What NASTRO is</li><li>2. Installation</li><li>3. First start: email and support</li><li>4. Quick start</li>
+<li>5. The window</li><li>6. MACHINE: machine, speed, tape</li><li>7. The seven machines</li><li>8. RECORD: Input, Drive, Bias</li>
+<li>9. TRANSPORT: Wow &amp; Flutter, Noise</li><li>10. REPRODUCE: Mix, Output</li><li>11. Auto Gain, Econo, Active</li><li>12. Console EQ</li>
+<li>13. Compressor and limiter</li><li>14. Meters</li><li>15. NASTRO SCOPE</li><li>16. Presets and A B C D memories</li>
+<li>17. Multichannel: formats and channel order</li><li>18. NASTRO in your DAW</li><li>19. Mouse and keyboard</li><li>20. Recipes</li>
+<li>21. Frequently asked questions</li><li>22. Licence, privacy and credits</li><li>23. Version history</li>
+</ul>
+
+<h2 id="what">1. What NASTRO is</h2>
+<p>FCP NASTRO is a <b>tape machine</b> as a plug-in: it records the track onto a tape model and plays it back, with a <b>console EQ</b> and a <b>compressor</b> around it. It gives the sound what real tape gives: soft saturation of the peaks, a head bump in the low end, a rounder top, a slight movement of the transport and, if you want it, hiss.</p>
+<div class="chain"><span>Input</span><em>→</em><span class="n">EQ · Comp (Pre Tape)</span><em>→</em><span class="f">tape: electronics · record · reproduce · transport</span><em>→</em><span class="n">EQ · Comp (Post Tape)</span><em>→</em><span>Output</span></div>
+<ul>
+<li><b>seven machines</b>, from the mastering 2-track to the cassette, each one <b>calibrated on measurements of tape machines</b> (frequency response, harmonics, compression, hiss, wow and flutter);</li>
+<li><b>three speeds</b> (Half, Normal, Double) and <b>three tape formulas</b> (Vintage, Classic, High Output);</li>
+<li><b>Drive</b> with studio calibration (0 dB = 0 VU at -18 dBFS), <b>Bias</b>, <b>Mix</b> from SOURCE to TAPE, <b>Noise</b> and <b>Wow &amp; Flutter</b>;</li>
+<li><b>Auto Gain</b>: Drive changes the colour, not the volume, so you compare sounds at the same level;</li>
+<li>a three-band <b>console EQ</b> with HPF in three models (A '76, B '79, C '82) and a <b>compressor/limiter</b>, each one <b>before or after the tape</b>;</li>
+<li>the tape runs <b>oversampled</b> (4x at 44.1 and 48 kHz): latency is <b>144 samples at 48 kHz</b> (3 ms), reported to the DAW, which compensates it;</li>
+<li><b>multichannel</b> up to 16 channels, including 5.1, 7.1 and 7.1.4, with a choice of <b>channel order</b>;</li>
+<li>16 factory presets, your own presets, four A B C D memories, needle VU meters and the <b>NASTRO SCOPE</b> unit.</li>
+</ul>
+<p>NASTRO works on a whole mix, on the master, on a drum bus, on bass, on a vocal, on guitars and keys, or to make a song sound like a cassette demo.</p>
+<div class="fig"><img src="shots/nastro-window-en.jpg"><i>The NASTRO window: the main rack with the reels at the top, the NASTRO SCOPE unit below (the SCOPE button closes it).</i></div>
+
+<h2 id="install">2. Installation</h2>
+<p>Download NASTRO from its page on <b>felicianochiriaco.it</b> (after entering your email) or from <b>FCP Factory</b>, which picks the right file for your computer.</p>
+<h3>macOS (11 Big Sur or later)</h3>
+<p>There are two installers: <code>FCP-NASTRO-1.0.0-AppleSilicon.pkg</code> for M1, M2, M3, M4 Macs and <code>FCP-NASTRO-1.0.0-Intel.pkg</code> for Intel Macs (Apple menu › About This Mac › Chip or Processor). The installer puts:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>Audio Unit (FCP NASTRO.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP NASTRO.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>FCP Factory</td><td>Applications (if it is not there yet)</td></tr></table>
+<ol>
+<li>Double-click the <code>.pkg</code>. The package is not signed with an Apple certificate: if macOS blocks it, <b>right-click › Open</b> (or System Settings › Privacy &amp; Security › Open Anyway).</li>
+<li>Follow the steps. At the end the installer refreshes the list of Audio Units.</li>
+<li>Open your DAW and, if needed, rescan the plug-ins. NASTRO is under <b>FCP Plugins › FCP NASTRO</b> (Audio Unit: <code>aufx Nstr Fcpl</code>).</li>
+</ol>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>The setup <code>FCP-NASTRO-1.0.0-Windows-x64-setup.exe</code> installs the VST3 into <code>C:\Program Files\Common Files\VST3</code>, the folder every DAW scans, and puts README, LEGGIMI, licence and the FCP Factory installer in <code>C:\Program Files\FCP NASTRO</code>. At the end it offers to install FCP Factory too. The setup is not signed: if Windows says "Windows protected your PC", click <b>More info › Run anyway</b>. The plug-in window uses the Windows web component (WebView2), already present on up-to-date Windows 10 and 11. Uninstall it from Settings › Apps › FCP NASTRO.</p>
+<h3>Linux (Beta)</h3>
+<p>The archive <code>FCP-NASTRO-1.0.0-Linux-x64.tar.gz</code> contains the VST3, <code>install.sh</code>, README, LEGGIMI and FCP Factory (AppImage). Extract it and run <code>./install.sh</code>: it copies the plug-in into <code>~/.vst3</code> without administrator rights (<code>./install.sh --uninstall</code> removes it). On Linux the plug-in has no window of its own yet: it shows the <b>generic DAW controls</b> (all parameters, automatable) and takes the <b>email</b> from FCP Factory or FCP PRECISION. Start FCP Factory once and enter your email there (on some distributions the AppImage needs <code>libfuse2</code>).</p>
+<div class="note">The Windows and Linux versions are <b>Beta</b>: built from the same code as the Mac version, but not yet tested on real Windows and Linux systems. If you find a problem, write to Feliciano: every report helps.</div>
+
+<h2 id="first">3. First start: email and support</h2>
+<p>Like all FCP software, NASTRO asks for an <b>email</b> the first time. If you already gave it to FCP PRECISION or FCP Factory on the same computer, NASTRO picks it up by itself. Until there is an email, NASTRO passes the audio through untouched.</p>
+<div class="two"><div class="fig"><img src="shots/nastro-email-en.jpg"><i>The email request at first start.</i></div>
+<div class="fig"><img src="shots/nastro-about-en.jpg"><i>About NASTRO (click the logo): version, licence, email, support status, links to the website and to this manual.</i></div></div>
+<p>The email tells Feliciano who uses NASTRO, recognises supporters and brings you the news (you can unsubscribe at any time with the link in every email). Along with the email NASTRO sends only a random code of the computer, the version, the operating system and the language: <b>your audio never leaves your computer</b>. Without internet it works anyway and sends the email later. In <b>About</b> you can change it with <b>Change</b>.</p>
+<p>NASTRO is <b>free and complete</b>, with no time limits and no locked features. If you have not donated, the first time you open it in each DAW session a support window asks you to wait <b>8 seconds</b>. With a donation to MID SIDE APS (suggested <b>10 €</b> for NASTRO, <b>30 €</b> for all FCP software) the window no longer appears: in <b>About</b> enter the email you donated with and press <b>CHECK</b>. A donation unlocks nothing, because NASTRO is already all yours: it only removes the wait.</p>
+<div class="fig small"><img src="shots/nastro-support-en.jpg"><i>The support window: after 8 seconds the Continue button appears.</i></div>
+
+<h2 id="quick">4. Quick start</h2>
+<ol>
+<li>Insert NASTRO on the track or bus (as an insert, not on a send).</li>
+<li>Open the preset menu (click the name in the display) and pick a starting point: for example <b>Glue on the mix</b> on the mix, <b>Drum bus tape</b> on drums, <b>Vocal tape</b> on a vocal, <b>Cassette demo</b> for lo-fi.</li>
+<li>Or choose the <b>machine</b> with the arrows or by clicking its name, then the <b>speed</b> (SPEED) and the <b>tape</b> (TAPE).</li>
+<li>Raise <b>Drive</b> while watching the VU meters in <b>TAPE</b> mode: around 0 VU the tape colours gently; when the <b>SAT</b> light comes on, the tape is compressing the peaks.</li>
+<li>With <b>Auto Gain</b> on, the volume stays the same while you turn Drive: compare with <b>ACTIVE</b> (or the <b>B</b> key) and you judge the colour, not the level.</li>
+<li>If needed, switch on the <b>EQ</b> or the <b>COMP</b> and choose whether it works before (PRE) or after (POST) the tape.</li>
+</ol>
+<div class="tip">Golden rule: tape is heard most when you do not notice it. Find the Drive where the sound "sits down", then leave the rest alone. Wow &amp; Flutter and Noise are for character, not for glue.</div>
+
+<h2 id="window">5. The window</h2>
+<p>The window is a two-unit rack. Resize it by dragging the corner of the DAW window: the rack always scales as a whole, with nothing cut off.</p>
+<table><tr><th>Area</th><th>What is there</th></tr>
+<tr><td>Header</td><td>logo (click: About), preset display with arrows, IN/OUT meters, A B C D memories, LED and ACTIVE button</td></tr>
+<tr><td>Deck</td><td>reels that turn when signal arrives, two needle VU meters with the SAT light, the engraved line with machine, speed and tape, the TAPE / OUT / GR VU selector</td></tr>
+<tr><td>Electronics</td><td>MACHINE (machine, SPEED, TAPE), RECORD (Input, Drive, Bias), TRANSPORT (Wow &amp; Flutter, Noise), REPRODUCE (Mix, Output), AUTO GAIN and ECONO switches, OVL LED</td></tr>
+<tr><td>Meter row</td><td>TAPE vs IN, SATURATION, CORRELATION, READOUT, TAPE COUNTER</td></tr>
+<tr><td>Modules</td><td>EQ (copper ring) and COMP (amber ring), each with its ON switch, model and PRE / POST</td></tr>
+<tr><td>Footer</td><td>help line, I/O selector (format and channel order), EN / IT language, SCOPE button, version</td></tr>
+<tr><td>NASTRO SCOPE</td><td>second unit with the STEREO, WAVE, SPECTRO, SONO displays and the IN / OUT / DELTA source</td></tr></table>
+<p>When you hover a control, a help line appears in the footer (in English or Italian, depending on the EN IT button). Control names stay in English; the language is remembered for all instances.</p>
+<div class="fig small"><img src="shots/nastro-help-en.jpg"><i>The help line in the footer (here on Drive).</i></div>
+
+<h2 id="machine">6. MACHINE: machine, speed, tape</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Machine</td><td class="r">7 machines (Swiss 1/2" 2-track)</td><td>The tape machine model. The ◀ ▶ arrows step through the machines; clicking the name opens the menu with the reference speed and a line about the character of each one.</td></tr>
+<tr><td>Speed</td><td class="r">Half / Normal / Double (Normal)</td><td>Half, equal to or double the machine's reference speed; the buttons show the real inches per second (for the Swiss 7½, 15, 30 IPS).</td></tr>
+<tr><td>Tape</td><td class="r">Vintage / Classic / High Output (Classic)</td><td>The tape formula: how much level it takes before saturating and how much hiss it has.</td></tr></table>
+<h3>Speed</h3>
+<p>The slower the tape, the more everything moves down and gets dirtier: at <b>Half</b> the head bump drops by an octave, the top closes earlier, the record emphasis is stronger (the highs saturate earlier), the tape saturates a little earlier (0.75 dB), hiss rises by 3 dB and wow grows by 50 %. At <b>Double</b> the opposite happens: the bump moves an octave up, the top is more extended, there is more headroom, 3 dB less hiss and a steadier transport.</p>
+<h3>Tape formula</h3>
+<table><tr><th>Tape</th><th>Compared with Classic</th></tr>
+<tr><td>Vintage</td><td>saturates 2.5 dB earlier and softer, slightly darker top, hiss +2 dB</td></tr>
+<tr><td>Classic</td><td>the calibration reference</td></tr>
+<tr><td>High Output</td><td>takes 3 dB more before saturating, hiss -1.5 dB, narrower hysteresis loop (cleaner)</td></tr></table>
+<div class="fig small"><img src="shots/nastro-machines-en.jpg"><i>The machine menu.</i></div>
+
+<h2 id="machines">7. The seven machines</h2>
+<p>Each machine is <b>calibrated on measurements of tape machines</b>: frequency response at -20 dBFS, harmonics and compression from -24 to +12 dBFS at 100 Hz, 1 kHz and 5 kHz, hiss, wow and flutter. The names describe the type of machine, not a product. The values in the table are those of the model at Normal speed with Classic tape.</p>
+<table><tr><th>Machine</th><th>Speeds (Half · Normal · Double)</th><th>Head bump</th><th>Hiss at Noise 100 %</th><th>Character</th></tr>
+<tr><td>Swiss 1/2" 2-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~58 Hz, +1.6 dB</td><td class="r">-70 dBFS</td><td>tight and clean, gentle bump: the classic mix-bus machine</td></tr>
+<tr><td>American 2" 24-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~64 Hz, +2.6 dB</td><td class="r">-68 dBFS</td><td>very clean until pushed, open top: glue on drums and bass</td></tr>
+<tr><td>Vintage 1" 8-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">almost none</td><td class="r">-64 dBFS</td><td>warm and dark, top rounded from about 14 kHz, more electronics in the sound</td></tr>
+<tr><td>Mastering 1/2" 2-track</td><td class="r">15 · 30 · 60 ips</td><td class="r">~37 Hz, +3.5 dB</td><td class="r">-74 dBFS</td><td>the most transparent and stable: deep low end, extended top, for mastering</td></tr>
+<tr><td>Studio 2" 16-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~33 Hz, +5.6 dB</td><td class="r">-66 dBFS</td><td>big round low end, saturates early with a hard knee when pushed: the tracking machine</td></tr>
+<tr><td>Semi-pro 1/4" 4-track</td><td class="r">3¾ · 7½ · 15 ips</td><td class="r">~31 Hz, +6 dB</td><td class="r">-60 dBFS</td><td>home studio: strong bump, more wow, audible hiss</td></tr>
+<tr><td>Cassette 4-track</td><td class="r">15/16 · 1⅞ · 3¾ ips</td><td class="r">~30 Hz, +5 dB</td><td class="r">-52 dBFS</td><td>highs rolled off above about 9 kHz, wobble, early saturation</td></tr></table>
+<p>Measured wow and flutter range from about 0.015 % / 0.02 % peak (Mastering) to 0.08 % / 0.09 % (Cassette). The head bump follows the speed: at Half its frequency halves, at Double it doubles.</p>
+<div class="tip">One machine across the whole mix sounds more coherent than seven different machines on the tracks. To audition, use the machine ◀ ▶ arrows during playback: Auto Gain keeps the volume the same.</div>
+
+<h2 id="record">8. RECORD: Input, Drive, Bias</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Input</td><td class="r">-24 … +24 dB (0)</td><td>Level into the machine, before the EQ and the compressor when they are in Pre Tape.</td></tr>
+<tr><td>Drive</td><td class="r">-12 … +18 dB (0)</td><td>Level on tape. <b>0 dB = 0 VU at -18 dBFS</b>: a signal averaging -18 dBFS reaches the tape at 0 VU. More Drive, more saturation and peak compression. With Auto Gain on, the output volume stays the same.</td></tr>
+<tr><td>Bias</td><td class="r">UNDER 100 % … CAL … OVER 100 % (CAL)</td><td>Recording bias. <b>CAL</b> is the calibrated value. Towards UNDER: brighter, more distortion (more second harmonic and a wider hysteresis loop), saturates earlier. Towards OVER: cleaner, darker, up to 2 dB more headroom.</td></tr></table>
+<p>As on real tape, the tape records almost linearly before saturating; then the curve bends, the highs first (because of the record emphasis), and the peaks get rounded. The VU in <b>TAPE</b> mode shows the level on tape after Drive; the <b>SAT</b> light comes on when the tape compresses by more than 1 dB. Where that happens depends on machine, tape, speed and Bias: that is why it is best to set Drive by ear, watching the light and the TAPE bar of the SATURATION row.</p>
+
+<h2 id="transport">9. TRANSPORT: Wow &amp; Flutter, Noise</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Wow &amp; Flutter</td><td class="r">0 … 200 % (100)</td><td>Transport instability. 100 % = the machine as measured, 0 % = perfectly stable, 200 % = twice as much. The wow is not regular (it drifts slowly as on a real transport) and it is <b>the same on all channels</b>, so the stereo image does not move.</td></tr>
+<tr><td>Noise</td><td class="r">0 … 200 % (0)</td><td>Tape hiss. 0 % = silent (default), 100 % = the hiss of the machine at the chosen speed and tape. It is <b>different on each channel</b>, as on real tape; the LFE gets no hiss.</td></tr></table>
+
+<h2 id="reproduce">10. REPRODUCE: Mix, Output</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Mix</td><td class="r">SRC 0 … 100 % TAPE (100)</td><td>From <b>SOURCE</b> (only the machine's electronics, no tape) to <b>TAPE</b>. The SOURCE path is time-aligned: you can blend the two with no phase effects, and the latency is the same at every setting.</td></tr>
+<tr><td>Output</td><td class="r">-24 … +24 dB (0)</td><td>Output level, after the module in Post Tape position. The <b>OVL</b> LED lights when the output goes over 0 dBFS.</td></tr></table>
+<p>Halfway (50 %) Mix becomes parallel saturation: the <b>Parallel crush</b> preset drives the tape by 14 dB and blends it with the source.</p>
+
+<h2 id="switches">11. Auto Gain, Econo, Active</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Auto Gain</td><td class="r">Off / On (On)</td><td>After the tape it takes away what Drive added: Drive changes the colour, not the volume. Hiss also drops when you raise Drive, as when recording hotter on real tape. The <b>AUTO GAIN</b> reading in the READOUT shows the correction.</td></tr>
+<tr><td>Econo</td><td class="r">Off / On (Off)</td><td>Lighter on the CPU: no hysteresis loop; same frequency response and same saturation curve. Useful with many instances or on slower computers.</td></tr>
+<tr><td>Active</td><td class="r">Off / On</td><td>On and off for A/B comparisons, with a short fade (no clicks). When off, the output is the input delayed by the same latency: no timing jump. It is different from the DAW bypass, which is still available.</td></tr></table>
+
+<h2 id="eq">12. Console EQ</h2>
+<p>A three-band console-style EQ with high-pass filter. It switches on with <b>ON</b>; when off, its knobs are dimmed.</p>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Model</td><td class="r">A '76 / B '79 / C '82 (A)</td><td>Three console characters (see below).</td></tr>
+<tr><td>PRE / POST</td><td class="r">Pre Tape / Post Tape (Pre)</td><td><b>Pre Tape</b>: the EQ feeds the tape, and boosts saturate more. <b>Post Tape</b>: it shapes the playback without changing how much the tape saturates.</td></tr>
+<tr><td>HPF</td><td class="r">OFF (10) … 400 Hz</td><td>High-pass filter; fully left is off.</td></tr>
+<tr><td>LOW · LOW FREQ</td><td class="r">±15 dB (0) · 30 … 450 Hz (100)</td><td>Low shelf.</td></tr>
+<tr><td>MID · MID FREQ · MID Q</td><td class="r">±15 dB (0) · 200 Hz … 8 kHz (1.5 k) · 0.3 … 4 (0.8)</td><td>Mid bell; higher Q = narrower.</td></tr>
+<tr><td>HIGH · HIGH FREQ</td><td class="r">±15 dB (0) · 1.5 … 16 kHz (8 k)</td><td>High shelf.</td></tr></table>
+<table><tr><th>Model</th><th>Character</th></tr>
+<tr><td>A '76</td><td>proportional Q: the bell narrows as you raise the gain; gentle shelves; 12 dB/octave high-pass; a slight transformer colour</td></tr>
+<tr><td>B '79</td><td>broad shelves with a small knee; two-stage high-pass, steeper</td></tr>
+<tr><td>C '82</td><td>gentle and transparent: very soft shelves and a wider bell</td></tr></table>
+<div class="tip">A studio trick: a little HIGH in <b>Pre Tape</b> with Drive a touch higher gives denser but softer highs, because the tape compresses them; the same HIGH in <b>Post Tape</b> gives a more open top.</div>
+
+<h2 id="comp">13. Compressor and limiter</h2>
+<p>A console compressor with its limiter, linked across all channels (one gain for all, so the stereo image and the surround do not shift; the LFE does not drive it). It switches on with <b>ON</b>.</p>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>COMP / LIMIT</td><td class="r">Compressor / Limiter (Comp)</td><td><b>Compressor</b>: RMS detector (about 8 ms), 6 dB soft knee, Ratio from the knob. <b>Limiter</b>: peak detector, 20:1 ratio, narrow knee, attack at most 0.3 ms (the Ratio knob does not apply).</td></tr>
+<tr><td>PRE / POST</td><td class="r">Pre Tape / Post Tape (Pre)</td><td><b>Pre Tape</b>: the tape saturates what the compressor gives it. <b>Post Tape</b>: the compressor controls the tape output.</td></tr>
+<tr><td>Threshold</td><td class="r">-40 … 0 dB (-18)</td><td>Threshold.</td></tr>
+<tr><td>Ratio</td><td class="r">1 … 20 : 1 (3)</td><td>Compression ratio.</td></tr>
+<tr><td>Attack</td><td class="r">0.1 … 100 ms (10)</td><td>Attack time.</td></tr>
+<tr><td>Release</td><td class="r">20 … 2000 ms (200)</td><td>Release time.</td></tr>
+<tr><td>Makeup</td><td class="r">0 … +24 dB (0)</td><td>Makeup gain.</td></tr>
+<tr><td>Mix</td><td class="r">DRY 0 … 100 % WET (100)</td><td>Parallel compression: blend of uncompressed and compressed signal.</td></tr></table>
+<p>The <b>GR</b> column next to the knobs and the <b>COMP</b> bar of the meter row show the gain reduction (up to 20 dB).</p>
+<div class="fig small"><img src="shots/nastro-small-en.jpg"><i>With SCOPE off a single, larger unit remains (here the Mix bus glue + comp preset, with the compressor on).</i></div>
+
+<h2 id="meters">14. Meters</h2>
+<table><tr><th>Meter</th><th>What it shows</th></tr>
+<tr><td>IN / OUT</td><td>Input and output peak in dBFS (from -48 to +3), with the numeric value and a peak hold of 1.5 s</td></tr>
+<tr><td>VU · TAPE</td><td>Level on tape, after Drive, with VU ballistics (300 ms): 0 VU = -18 dBFS with Drive at 0</td></tr>
+<tr><td>VU · OUT</td><td>Output level, with the same calibration (0 VU = -18 dBFS)</td></tr>
+<tr><td>VU · GR</td><td>Gain reduction: the tape on the left, the compressor on the right (the needle starts at 0 VU and falls)</td></tr>
+<tr><td>SAT light</td><td>Comes on when the tape compresses by more than 1 dB</td></tr>
+<tr><td>TAPE vs IN</td><td>How much the tape raises or lowers four bands compared with the input: LOW (20-200 Hz), MID (200 Hz-2 kHz), HIGH (2-8 kHz), AIR (8-20 kHz); one LED per 1.2 dB, up to ±6 dB. It shows the head bump and the high-frequency loss</td></tr>
+<tr><td>SATURATION</td><td>TAPE: tape compression (0-12 dB) · COMP: compressor reduction (0-20 dB) · PEAK: output peak (-30-0 dBFS)</td></tr>
+<tr><td>CORRELATION</td><td>Output stereo correlation from -1 to +1, with BALANCE (L/R in dB) and WIDTH (share of Side, in %)</td></tr>
+<tr><td>READOUT</td><td>AUTO GAIN (correction in dB, or OFF), LATENCY in ms at the current sample rate, speed and tape</td></tr>
+<tr><td>TAPE COUNTER</td><td>Minutes and seconds of tape that ran (it advances while the reels turn); RESET sets it to zero</td></tr></table>
+<div class="fig small"><img src="shots/nastro-gr-en.jpg"><i>The VU meters in GR mode (Kick and snare thump preset): tape on the left, compressor on the right; below, the meter row.</i></div>
+<div class="note">The reels turn only when signal arrives (and stop about 1.5 seconds later): with the DAW stopped, the tape stands still.</div>
+
+<h2 id="scope">15. NASTRO SCOPE</h2>
+<p>The second unit of the rack shows the sound in four ways (<b>DISPLAY</b> selector) and from three points (source <b>IN</b>, <b>OUT</b>, <b>Δ DELTA</b>). The <b>SCOPE</b> button in the footer opens and closes it.</p>
+<table><tr><th>Display</th><th>What it shows</th></tr>
+<tr><td>STEREO</td><td>M/S goniometer with phosphor persistence, correlation over the last 10 seconds, CORR and BALANCE readings</td></tr>
+<tr><td>WAVE</td><td>Scrolling live waveform, 10 seconds, L and R lanes (with OUT the input stays in grey behind; DELTA is magnified 4 times)</td></tr>
+<tr><td>SPECTRO</td><td>Long spectrogram, 60 seconds, amber phosphor</td></tr>
+<tr><td>SONO</td><td>Live sonogram, 10 seconds, more detailed</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/nastro-stereo-en.jpg"><i>STEREO: goniometer and correlation.</i></div><div class="fig"><img src="shots/nastro-wave-en.jpg"><i>WAVE: 10-second waveform.</i></div></div>
+<div class="fig small"><img src="shots/nastro-sono-en.jpg"><i>SONO: detailed sonogram.</i></div>
+<div class="tip">With the <b>Δ DELTA</b> source the SCOPE shows only what the tape adds or takes away: on SONO you see the harmonics born from saturation, on WAVE how much the tape rounds the peaks.</div>
+
+<h2 id="presets">16. Presets and A B C D memories</h2>
+<p>Click the name in the display to open the preset menu; the ◀ ▶ arrows step through Init, the factory presets and then yours. <b>Init</b> sets every control back to its starting value. The <b>Feliciano Chiriaco</b> submenu holds the author's six favourites; the others are in the menus of their groups. A preset does not change ACTIVE, so the A/B comparison stays as it is.</p>
+<div class="fig small"><img src="shots/nastro-presets-en.jpg"><i>The preset menu with the Feliciano Chiriaco submenu.</i></div>
+<table><tr><th>Group</th><th>Presets</th></tr>
+<tr><td>Mix bus</td><td><b>Glue on the mix</b> (Swiss at 15 ips, a touch of drive: the mix sticks together) · Warm mix bus (24-track, more drive, softer top) · Mix bus glue + comp (tape after a gentle 2:1 compressor)</td></tr>
+<tr><td>Mastering</td><td><b>Mastering tape</b> (mastering 2-track at 30 ips, transparent, wide low end) · Mastering tape, warmer (the same at 15 ips, softer top)</td></tr>
+<tr><td>Drums</td><td><b>Drum bus tape</b> (16-track pushed hard: rounder transients, fat low end) · Kick and snare thump (24-track, compression after tape) · Parallel crush (tape driven hard, half blended with the source)</td></tr>
+<tr><td>Bass</td><td><b>Round bass</b> (vintage 8-track: warm, round, sits in the mix)</td></tr>
+<tr><td>Vocals</td><td><b>Vocal tape</b> (Swiss, gentle drive, air from the console EQ) · Vintage vocal (8-track at 7.5 ips: dark and thick)</td></tr>
+<tr><td>Guitars and keys</td><td>Electric guitar tape (16-track, mids forward) · Keys in the room (semi-pro 4-track: soft, a little wow)</td></tr>
+<tr><td>Lo-fi</td><td><b>Cassette demo</b> (rolled-off highs, wobble, hiss) · Worn cassette (cassette at half speed, lots of wow and hiss) · Home 4-track (a bedroom record)</td></tr></table>
+<p class="mu">In bold: the favourites in the Feliciano Chiriaco submenu.</p>
+<h3>Your presets</h3>
+<p>At the bottom of the menu type a name and press <b>Save</b>. To replace one, type the same name and confirm with a second click on "Replace?"; to delete one, open <b>My presets</b>, click × and then "Delete?". Factory preset names are reserved. Your presets live in a shared file: you find them in every instance and every project.</p>
+<h3>A B C D memories</h3>
+<p>Four memories to compare different settings on the same track. Each memory saves itself when you switch to another: set A, switch to B and try another machine, go back to A to compare. The memories are saved with the DAW project.</p>
+
+<h2 id="multi">17. Multichannel: formats and channel order</h2>
+<p>NASTRO takes the format from the track: mono, stereo, quad, 5.1, 7.1, 7.1.4 and up to 16 discrete channels, with the same number of input and output channels. Each channel has its own tape; the transport (wow and flutter) is one for all, as on a real multitrack machine, while the hiss is different for each channel. The LFE goes through the tape like the other channels, but without hiss and without driving the compressor.</p>
+<p>With 5.1, 7.1 and 7.1.4 the <b>order</b> in which the channels arrive matters, and it changes from one environment to another. The selector in the footer (<b>I/O</b>, which with surround becomes for example <b>IN FILM · OUT SMPTE</b>) opens a menu with two columns: the <b>input</b> order and the <b>output</b> order.</p>
+<div class="fig small"><img src="shots/nastro-io-en.jpg"><i>The channel order selector on a 5.1 track.</i></div>
+<table><tr><th>Order</th><th>5.1</th><th>7.1</th><th>Where it is used</th></tr>
+<tr><td>SMPTE / ITU</td><td>L R C LFE Ls Rs</td><td>L R C LFE Ls Rs Lrs Rrs</td><td>most DAWs, WAV, Logic, REAPER</td></tr>
+<tr><td>Film / Pro Tools</td><td>L C R Ls Rs LFE</td><td>L C R Ls Rs Lrs Rrs LFE</td><td>Pro Tools, cinema, many post-production systems</td></tr>
+<tr><td>DTS</td><td>L R Ls Rs C LFE</td><td>L R Ls Rs C LFE Lrs Rrs</td><td>DTS masters and files</td></tr>
+<tr><td>AAC / MPEG</td><td>C L R Ls Rs LFE</td><td>C L R Ls Rs Lrs Rrs LFE</td><td>AAC, MPEG-4</td></tr></table>
+<p>In 7.1.4 the four height channels follow the eight of 7.1 (Ltf Rtf Ltr Rtr). Inside NASTRO the order is always SMPTE: if input and output differ, NASTRO also <b>converts</b> from one order to the other. Mono, stereo and quad need no choice.</p>
+
+<h2 id="daw">18. NASTRO in your DAW</h2>
+<ul>
+<li><b>Latency</b>: the tape runs oversampled, so NASTRO reports a small latency and the DAW compensates it by itself. It stays the same with ACTIVE off, with Mix at SOURCE and with the DAW bypass, so there are no timing jumps.</li>
+<li>All parameters can be <b>automated</b>; when you grab a knob, the DAW records the start and end of each gesture.</li>
+<li>The state (parameters, memories, preset, VU mode, SCOPE, channel order) is saved with the project.</li>
+</ul>
+<table><tr><th>Sample rate</th><th>Oversampling</th><th>Latency</th></tr>
+<tr><td>44.1 kHz</td><td>4x</td><td class="r">137 samples (3.1 ms)</td></tr>
+<tr><td>48 kHz</td><td>4x</td><td class="r">144 samples (3.0 ms)</td></tr>
+<tr><td>88.2 / 96 kHz</td><td>2x</td><td class="r">209 / 224 samples (2.4 / 2.3 ms)</td></tr>
+<tr><td>176.4 / 192 kHz</td><td>none</td><td class="r">353 / 384 samples (2.0 ms)</td></tr></table>
+<p>The <b>LATENCY</b> reading in the READOUT shows the current value.</p>
+<h3>Names and folders</h3>
+<table><tr><th>Format</th><th>Name</th></tr>
+<tr><td>Audio Unit</td><td>FCP Plugins › FCP NASTRO (<code>aufx Nstr Fcpl</code>)</td></tr>
+<tr><td>VST3</td><td>FCP NASTRO, vendor FCP Plugins</td></tr></table>
+<h3>Logic Pro</h3>
+<p>Audio FX › Audio Units › FCP Plugins › FCP NASTRO, as <b>Stereo</b>, <b>Dual Mono</b> or multichannel on surround tracks. NASTRO has been tested in Logic Pro.</p>
+<h3>REAPER</h3>
+<p>It appears as <b>VST3: FCP NASTRO (FCP Plugins)</b> and <b>AU: FCP NASTRO (FCP Plugins)</b>. NASTRO has been tested in REAPER as VST3 and AU. On a track with more than 2 channels, set the track channel count and the plug-in pins: NASTRO uses the same number of input and output channels.</p>
+<h3>Other DAWs</h3>
+<p>Ableton Live and other DAWs have not been tested with NASTRO yet: they should find it in the <b>FCP Plugins</b> folder like any VST3 or AU. If something does not work, write to Feliciano.</p>
+<h3>Parameter order</h3>
+<p>For controllers with banks of eight knobs the parameters come in this order: Active, Machine, Speed, Tape, Drive, Bias, Mix, Noise · Wow &amp; Flutter, Econo, Auto Gain, Input, Output, EQ, EQ Model, EQ Position · HPF, Low Gain, Low Freq, Mid Gain, Mid Freq, Mid Q, High Gain, High Freq · Comp, Comp Position, Comp Mode, Threshold, Ratio, Attack, Release, Makeup · Comp Mix.</p>
+
+<h2 id="keys">19. Mouse and keyboard</h2>
+<table><tr><th>Gesture</th><th>Effect</th></tr>
+<tr><td>Drag up/down</td><td>turns the knob</td></tr>
+<tr><td>Shift (or ⌘) + drag</td><td>fine adjustment</td></tr>
+<tr><td>Mouse wheel</td><td>small steps; with Shift even finer</td></tr>
+<tr><td>Double-click the knob</td><td>back to the default value</td></tr>
+<tr><td>Click the value</td><td>type a number: accepts "2.8k", "2,8 kHz", "-3 dB", "off" (the minimum, for HPF off), "cal" (calibrated Bias), "under 30"; Enter confirms, Esc cancels</td></tr>
+<tr><td>Machine ◀ ▶ arrows</td><td>previous or next machine; click the name: machine menu</td></tr>
+<tr><td>B (or space bar)</td><td>ACTIVE on/off, when the NASTRO window has focus</td></tr>
+<tr><td>Click the logo</td><td>About NASTRO</td></tr></table>
+<div class="note">When the NASTRO window has focus, the <b>space bar</b> switches NASTRO on and off instead of starting the DAW. To start playback, first click somewhere in the DAW.</div>
+
+<h2 id="recipes">20. Recipes</h2>
+<h3>Glue on the mix</h3>
+<p>Preset Glue on the mix. Swiss 1/2" 2-track at 15 ips, Classic tape, Drive +1…+3 dB, Auto Gain on, Wow &amp; Flutter 50-100 %, Noise 0. The TAPE VU should dance around 0 VU; the SAT light should come on only on the loudest hits.</p>
+<h3>Master to tape</h3>
+<p>Preset Mastering tape. Mastering 1/2" 2-track at 30 ips, Drive 0…+2 dB, Wow &amp; Flutter 40 % or less. For a warmer sound, Speed Half (15 ips). Put NASTRO before the limiter.</p>
+<h3>Drum bus</h3>
+<p>Preset Drum bus tape. Studio 2" 16-track, Vintage tape, Drive +6…+10 dB: transients round off and the low end swells. To keep the attack, Mix 60-80 % or the Parallel crush preset.</p>
+<h3>Vocal</h3>
+<p>Preset Vocal tape. Drive +2…+4 dB, EQ model B '79 in Post Tape with HPF at 80 Hz and HIGH +2 dB at 10 kHz. For a darker, thicker vocal, Vintage vocal.</p>
+<h3>Cassette demo</h3>
+<p>Preset Cassette demo or Worn cassette. Wow &amp; Flutter 130-200 %, Noise 80-140 %, Speed Half for the most worn effect. On a single element of the mix (a pad, a sampled drum loop) it often works better than on the whole song.</p>
+
+<h2 id="faq">21. Frequently asked questions</h2>
+<h4>I hear no difference.</h4>
+<p>Check that ACTIVE is on, that an email has been entered (otherwise NASTRO passes the audio through) and that Mix is towards TAPE. With Auto Gain on the difference is in colour, not volume: raise Drive, try a more coloured machine (Studio 16-track, Cassette) or watch TAPE vs IN and the SONO in DELTA.</p>
+<h4>The sound is too distorted.</h4>
+<p>Lower Drive or Input; try High Output tape, Bias towards OVER or Speed Double. If the EQ is in Pre Tape with large boosts, move it to Post Tape.</p>
+<h4>The sound wobbles or sounds out of tune.</h4>
+<p>That is the wow &amp; flutter: lower Wow &amp; Flutter (0 % = perfect transport). The Semi-pro and Cassette machines have more of it.</p>
+<h4>I hear hiss.</h4>
+<p>Noise is above 0 %: set it back to 0. The default is silent.</p>
+<h4>The plug-in uses a lot of CPU.</h4>
+<p>Switch ECONO on for some instances: no hysteresis loop, same response and same saturation curve.</p>
+<h4>The window is empty on Windows.</h4>
+<p>Update Windows (WebView2 component). Audio and the DAW controls work anyway.</p>
+<h4>My DAW does not find NASTRO.</h4>
+<p>Rescan the plug-ins. On Mac: Audio Unit in /Library/Audio/Plug-Ins/Components, VST3 in /Library/Audio/Plug-Ins/VST3. On Windows: C:\Program Files\Common Files\VST3. On Linux: ~/.vst3.</p>
+
+<h2 id="credits">22. Licence, privacy and credits</h2>
+<p><b>FCP NASTRO</b> · concept, development and sound by Feliciano Chiriaco (Feliciano Chiriaco Plugins), with MID SIDE APS. Free and open source software under the <b>GNU Affero General Public License version 3</b> (AGPL-3.0-only): you may use it for any purpose, including commercial releases, study it and share it; if you modify and distribute it, your changes must be released under the same licence, keeping the credits. The source code can be downloaded from the NASTRO page.</p>
+<p><b>Privacy.</b> NASTRO sends only the email, a random code of the computer, the version, the operating system and the language, to register use and check donations. Audio never leaves your computer. The email joins the FCP mailing list; every email has an unsubscribe link.</p>
+<p><b>Support.</b> NASTRO is free and complete. Suggested donation to MID SIDE APS: 10 € for NASTRO, 30 € for all FCP software. A donation only removes the 8-second wait of the support window.</p>
+<p>Third-party components: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK on Windows (BSD-3).</p>
+<p>NASTRO is an original design and is not affiliated with any other manufacturer. The machines are calibrated on measurements of tape machines; their names describe the type of machine, not a product.</p>
+<p class="mu">Contact and news: felicianochiriaco.it · NASTRO page: felicianochiriaco.it/software-nastro.html</p>
+
+<h2 id="history">23. Version history</h2>
+<table><tr><th>Version</th><th>Date</th><th>What's new</th></tr>
+<tr><td>1.0.0</td><td class="r">December 2026</td><td>First release: seven machines, three speeds, three tape formulas, console EQ and compressor Pre/Post Tape, 16 factory presets, multichannel up to 7.1.4, NASTRO SCOPE. AU and VST3 for macOS; VST3 Beta for Windows and Linux.</td></tr></table>
+</body></html>

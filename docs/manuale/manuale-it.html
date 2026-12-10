@@ -1,0 +1,299 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>FCP NASTRO 1.0 · Manuale</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Registratore a nastro con EQ da console e compressore · plugin AU / VST3</div>
+<div class="s">Sette macchine tarate su misure di registratori a nastro · tre velocità e tre tipi di nastro · Drive, Bias, wow &amp; flutter e fruscio · EQ e compressore prima o dopo il nastro · fino a 16 canali (7.1.4)</div>
+<span class="v">VERSIONE 1.0 · MANUALE D'USO</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · software libero e open source (GNU AGPL-3.0-only)<br>macOS 11 o successivo (Apple Silicon e Intel): Audio Unit e VST3 · Windows 10 / 11 e Linux a 64 bit: VST3 (Beta)</div>
+</section>
+
+<h2>Indice</h2>
+<ul class="toc">
+<li>1. Cos'è NASTRO</li><li>2. Installazione</li><li>3. Primo avvio: email e sostegno</li><li>4. Partenza rapida</li>
+<li>5. La finestra</li><li>6. MACHINE: macchina, velocità, nastro</li><li>7. Le sette macchine</li><li>8. RECORD: Input, Drive, Bias</li>
+<li>9. TRANSPORT: Wow &amp; Flutter, Noise</li><li>10. REPRODUCE: Mix, Output</li><li>11. Auto Gain, Econo, Active</li><li>12. EQ da console</li>
+<li>13. Compressore e limiter</li><li>14. Misuratori</li><li>15. NASTRO SCOPE</li><li>16. Preset e memorie A B C D</li>
+<li>17. Multicanale: formati e ordine dei canali</li><li>18. NASTRO nella DAW</li><li>19. Mouse e tastiera</li><li>20. Ricette</li>
+<li>21. Domande frequenti</li><li>22. Licenza, privacy e crediti</li><li>23. Storia delle versioni</li>
+</ul>
+
+<h2 id="what">1. Cos'è NASTRO</h2>
+<p>FCP NASTRO è un <b>registratore a nastro</b> in forma di plugin: registra la traccia su un modello di nastro e la riproduce, con intorno un <b>EQ da console</b> e un <b>compressore</b>. Dà al suono quello che dà il nastro vero: saturazione morbida dei picchi, head bump sui bassi, acuti che si arrotondano, un movimento leggero del trasporto e, se lo vuoi, il fruscio.</p>
+<div class="chain"><span>Input</span><em>→</em><span class="n">EQ · Comp (Pre Tape)</span><em>→</em><span class="f">nastro: elettronica · registrazione · riproduzione · trasporto</span><em>→</em><span class="n">EQ · Comp (Post Tape)</span><em>→</em><span>Output</span></div>
+<ul>
+<li><b>sette macchine</b>, dal 2 tracce da mastering alla cassetta, ognuna <b>tarata su misure di registratori a nastro</b> (risposta in frequenza, armoniche, compressione, fruscio, wow e flutter);</li>
+<li><b>tre velocità</b> (Half, Normal, Double) e <b>tre tipi di nastro</b> (Vintage, Classic, High Output);</li>
+<li><b>Drive</b> con taratura da studio (0 dB = 0 VU a -18 dBFS), <b>Bias</b>, <b>Mix</b> da SOURCE a TAPE, <b>Noise</b> e <b>Wow &amp; Flutter</b>;</li>
+<li><b>Auto Gain</b>: il Drive cambia il colore, non il volume, così confronti i suoni allo stesso livello;</li>
+<li><b>EQ da console</b> a tre bande con HPF, in tre modelli (A '76, B '79, C '82), e <b>compressore/limiter</b>, ognuno <b>prima o dopo il nastro</b>;</li>
+<li>il nastro lavora <b>sovracampionato</b> (4x a 44,1 e 48 kHz): la latenza è di <b>144 campioni a 48 kHz</b> (3 ms), dichiarata alla DAW che la compensa;</li>
+<li><b>multicanale</b> fino a 16 canali, compresi 5.1, 7.1 e 7.1.4, con la scelta dell'<b>ordine dei canali</b>;</li>
+<li>16 preset di fabbrica, i tuoi preset, quattro memorie A B C D, i VU a lancetta e l'unità <b>NASTRO SCOPE</b>.</li>
+</ul>
+<p>NASTRO funziona su un mix intero, sul master, su un bus di batteria, sul basso, su una voce, su chitarre e tastiere, o per fare suonare un brano come una demo su cassetta.</p>
+<div class="fig"><img src="shots/nastro-window-it.jpg"><i>La finestra di NASTRO: in alto il rack principale con le bobine, sotto l'unità NASTRO SCOPE (si chiude con il tasto SCOPE).</i></div>
+
+<h2 id="install">2. Installazione</h2>
+<p>Scarichi NASTRO dalla sua pagina su <b>felicianochiriaco.it</b> (dopo aver inserito l'email) oppure da <b>FCP Factory</b>, che sceglie da sola il file giusto per il tuo computer.</p>
+<h3>macOS (11 Big Sur o successivo)</h3>
+<p>Ci sono due installer: <code>FCP-NASTRO-1.0.0-AppleSilicon.pkg</code> per i Mac M1, M2, M3, M4 e <code>FCP-NASTRO-1.0.0-Intel.pkg</code> per i Mac Intel (menu Apple › Informazioni su questo Mac › Chip o Processore). L'installer mette:</p>
+<table><tr><th>Cosa</th><th>Dove</th></tr>
+<tr><td>Audio Unit (FCP NASTRO.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP NASTRO.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>FCP Factory</td><td>Applicazioni (se non c'è già)</td></tr></table>
+<ol>
+<li>Doppio clic sul <code>.pkg</code>. Il pacchetto non è firmato con un certificato Apple: se macOS lo blocca, <b>clic destro › Apri</b> (oppure Impostazioni di Sistema › Privacy e sicurezza › Apri comunque).</li>
+<li>Segui i passi. Alla fine l'installer aggiorna da solo l'elenco delle Audio Unit.</li>
+<li>Apri la DAW e, se serve, fai ripetere la scansione dei plugin. NASTRO si trova sotto <b>FCP Plugins › FCP NASTRO</b> (Audio Unit: <code>aufx Nstr Fcpl</code>).</li>
+</ol>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>Il setup <code>FCP-NASTRO-1.0.0-Windows-x64-setup.exe</code> installa il VST3 in <code>C:\Program Files\Common Files\VST3</code>, la cartella che tutte le DAW controllano, e mette README, LEGGIMI, licenza e l'installer di FCP Factory in <code>C:\Program Files\FCP NASTRO</code>. Alla fine propone di installare anche FCP Factory. Il setup non è firmato: se Windows dice «PC protetto da Windows», clic su <b>Ulteriori informazioni › Esegui comunque</b>. La finestra del plugin usa il componente web di Windows (WebView2), già presente su Windows 10 e 11 aggiornati. Si toglie da Impostazioni › App › FCP NASTRO.</p>
+<h3>Linux (Beta)</h3>
+<p>L'archivio <code>FCP-NASTRO-1.0.0-Linux-x64.tar.gz</code> contiene il VST3, <code>install.sh</code>, README, LEGGIMI e FCP Factory (AppImage). Estrai l'archivio e lancia <code>./install.sh</code>: copia il plugin in <code>~/.vst3</code> senza permessi di amministratore (<code>./install.sh --uninstall</code> lo toglie). Su Linux, per ora, il plugin non ha la sua finestra: mostra i <b>controlli generici della DAW</b> (tutti i parametri, automatizzabili) e prende l'<b>email</b> da FCP Factory o da FCP PRECISION. Avvia una volta FCP Factory e inserisci lì l'email (su alcune distribuzioni l'AppImage chiede <code>libfuse2</code>).</p>
+<div class="note">Le versioni Windows e Linux sono <b>Beta</b>: compilate dallo stesso codice del Mac, ma non ancora provate su sistemi Windows e Linux veri. Se trovi un problema scrivi a Feliciano: ogni segnalazione aiuta.</div>
+
+<h2 id="first">3. Primo avvio: email e sostegno</h2>
+<p>Come tutti i software FCP, NASTRO chiede un'<b>email</b> la prima volta. Se l'hai già data a FCP PRECISION o a FCP Factory sullo stesso computer, NASTRO la riprende da solo. Finché l'email non c'è, NASTRO lascia passare l'audio senza toccarlo.</p>
+<div class="two"><div class="fig"><img src="shots/nastro-email-it.jpg"><i>La richiesta dell'email al primo avvio.</i></div>
+<div class="fig"><img src="shots/nastro-about-it.jpg"><i>Informazioni su NASTRO (clic sul logo): versione, licenza, email, stato del sostegno, link al sito e a questo manuale.</i></div></div>
+<p>L'email serve a sapere chi usa NASTRO, a riconoscere chi lo sostiene e a mandarti le novità (puoi disiscriverti in ogni momento con il link in ogni email). Con l'email NASTRO invia solo un codice casuale del computer, la versione, il sistema operativo e la lingua: <b>il tuo audio non lascia mai il computer</b>. Senza internet funziona lo stesso e invia l'email più tardi. In <b>Informazioni</b> puoi cambiarla con <b>Cambia</b>.</p>
+<p>NASTRO è <b>gratuito e completo</b>, senza limiti di tempo né funzioni bloccate. Se non hai donato, alla prima apertura in ogni sessione della DAW compare una finestra di sostegno che chiede di aspettare <b>8 secondi</b>. Con una donazione a MID SIDE APS (suggeriti <b>10 €</b> per NASTRO, <b>30 €</b> per tutti i software FCP) la finestra non compare più: in <b>Informazioni</b> scrivi l'email usata per donare e premi <b>CONTROLLA</b>. La donazione non sblocca niente: NASTRO è già tutto tuo, toglie solo l'attesa.</p>
+<div class="fig small"><img src="shots/nastro-support-it.jpg"><i>La finestra di sostegno: dopo 8 secondi compare Continua.</i></div>
+
+<h2 id="quick">4. Partenza rapida</h2>
+<ol>
+<li>Inserisci NASTRO sulla traccia o sul bus (in insert, non in mandata).</li>
+<li>Apri il menu dei preset (clic sul nome nel display) e scegli un punto di partenza: per esempio <b>Glue on the mix</b> sul mix, <b>Drum bus tape</b> sulla batteria, <b>Vocal tape</b> su una voce, <b>Cassette demo</b> per il lo-fi.</li>
+<li>Oppure scegli la <b>macchina</b> con le frecce o con un clic sul suo nome, poi la <b>velocità</b> (SPEED) e il <b>nastro</b> (TAPE).</li>
+<li>Alza il <b>Drive</b> guardando i VU in modalità <b>TAPE</b>: attorno a 0 VU il nastro colora appena; quando la spia <b>SAT</b> si accende, il nastro sta comprimendo i picchi.</li>
+<li>Con <b>Auto Gain</b> acceso il volume resta lo stesso mentre giri il Drive: confronta con <b>ACTIVE</b> (o il tasto <b>B</b>) e giudichi il colore, non il livello.</li>
+<li>Se serve, accendi l'<b>EQ</b> o il <b>COMP</b> e scegli se lavorano prima (PRE) o dopo (POST) il nastro.</li>
+</ol>
+<div class="tip">Regola d'oro: il nastro si sente di più quando non si sente. Trova il Drive in cui il suono «si siede», poi lascia il resto com'è. Wow &amp; Flutter e Noise servono al carattere, non alla colla.</div>
+
+<h2 id="window">5. La finestra</h2>
+<p>La finestra è un rack di due unità. Si ridimensiona trascinando l'angolo della finestra della DAW e il rack si scala sempre intero, senza tagli.</p>
+<table><tr><th>Zona</th><th>Cosa c'è</th></tr>
+<tr><td>Testata</td><td>logo (clic: Informazioni), display del preset con frecce, misuratori IN/OUT, memorie A B C D, LED e tasto ACTIVE</td></tr>
+<tr><td>Piastra</td><td>bobine che girano quando arriva segnale, due VU a lancetta con la spia SAT, la riga incisa con macchina, velocità e nastro, il selettore dei VU TAPE / OUT / GR</td></tr>
+<tr><td>Elettronica</td><td>MACHINE (macchina, SPEED, TAPE), RECORD (Input, Drive, Bias), TRANSPORT (Wow &amp; Flutter, Noise), REPRODUCE (Mix, Output), interruttori AUTO GAIN ed ECONO, LED OVL</td></tr>
+<tr><td>Riga dei meter</td><td>TAPE vs IN, SATURATION, CORRELATION, READOUT, TAPE COUNTER</td></tr>
+<tr><td>Moduli</td><td>EQ (anello color rame) e COMP (anello ambra), ognuno con il suo ON, il modello e PRE / POST</td></tr>
+<tr><td>Piede</td><td>riga d'aiuto, selettore I/O (formato e ordine dei canali), lingua EN / IT, tasto SCOPE, versione</td></tr>
+<tr><td>NASTRO SCOPE</td><td>seconda unità con i display STEREO, WAVE, SPECTRO, SONO e la sorgente IN / OUT / DELTA</td></tr></table>
+<p>Passando il mouse su un comando, nel piede compare una riga d'aiuto (in inglese o in italiano, secondo il tasto EN IT). I nomi dei comandi restano in inglese; la lingua si ricorda per tutte le istanze.</p>
+<div class="fig small"><img src="shots/nastro-help-it.jpg"><i>La riga d'aiuto nel piede (qui sul Drive).</i></div>
+
+<h2 id="machine">6. MACHINE: macchina, velocità, nastro</h2>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Machine</td><td class="r">7 macchine (Swiss 1/2" 2-track)</td><td>Il modello di registratore. Le frecce ◀ ▶ scorrono le macchine; un clic sul nome apre il menu con la velocità di riferimento e una riga sul carattere di ognuna.</td></tr>
+<tr><td>Speed</td><td class="r">Half / Normal / Double (Normal)</td><td>Metà, uguale o doppia rispetto alla velocità di riferimento della macchina; i tasti mostrano i pollici al secondo veri (per lo Swiss 7½, 15, 30 IPS).</td></tr>
+<tr><td>Tape</td><td class="r">Vintage / Classic / High Output (Classic)</td><td>Il tipo di nastro: quanto livello regge prima di saturare e quanto fruscio ha.</td></tr></table>
+<h3>La velocità</h3>
+<p>Più lento il nastro, più tutto si sposta verso il basso e verso il «sporco»: a <b>Half</b> l'head bump scende di un'ottava, gli acuti si chiudono prima, l'enfasi di registrazione è più forte (gli acuti saturano prima), il nastro satura un po' prima (0,75 dB), il fruscio sale di 3 dB e il wow cresce del 50 %. A <b>Double</b> succede il contrario: bump un'ottava più in alto, acuti più estesi, più spazio, 3 dB di fruscio in meno, trasporto più stabile.</p>
+<h3>Il tipo di nastro</h3>
+<table><tr><th>Nastro</th><th>Rispetto a Classic</th></tr>
+<tr><td>Vintage</td><td>satura 2,5 dB prima e più morbido, acuti un po' più chiusi, fruscio +2 dB</td></tr>
+<tr><td>Classic</td><td>il riferimento della taratura</td></tr>
+<tr><td>High Output</td><td>regge 3 dB in più prima di saturare, fruscio -1,5 dB, ciclo d'isteresi più stretto (più pulito)</td></tr></table>
+<div class="fig small"><img src="shots/nastro-machines-it.jpg"><i>Il menu delle macchine.</i></div>
+
+<h2 id="machines">7. Le sette macchine</h2>
+<p>Ogni macchina è <b>tarata su misure di registratori a nastro</b>: risposta in frequenza a -20 dBFS, armoniche e compressione da -24 a +12 dBFS a 100 Hz, 1 kHz e 5 kHz, fruscio, wow e flutter. I nomi descrivono il tipo di macchina, non un prodotto. I valori della tabella sono quelli del modello alla velocità Normal, con nastro Classic.</p>
+<table><tr><th>Macchina</th><th>Velocità (Half · Normal · Double)</th><th>Head bump</th><th>Fruscio a Noise 100 %</th><th>Carattere</th></tr>
+<tr><td>Swiss 1/2" 2-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~58 Hz, +1,6 dB</td><td class="r">-70 dBFS</td><td>compatto e pulito, bump leggero: la macchina classica del mix bus</td></tr>
+<tr><td>American 2" 24-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~64 Hz, +2,6 dB</td><td class="r">-68 dBFS</td><td>molto pulito finché non lo spingi, acuti aperti: colla su batteria e basso</td></tr>
+<tr><td>Vintage 1" 8-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">quasi nessuno</td><td class="r">-64 dBFS</td><td>caldo e scuro, acuti arrotondati da circa 14 kHz, più elettronica nel suono</td></tr>
+<tr><td>Mastering 1/2" 2-track</td><td class="r">15 · 30 · 60 ips</td><td class="r">~37 Hz, +3,5 dB</td><td class="r">-74 dBFS</td><td>il più trasparente e stabile: bassi profondi, acuti estesi, per il mastering</td></tr>
+<tr><td>Studio 2" 16-track</td><td class="r">7½ · 15 · 30 ips</td><td class="r">~33 Hz, +5,6 dB</td><td class="r">-66 dBFS</td><td>bassi grandi e rotondi, satura presto e con un ginocchio netto se spinto: la macchina da ripresa</td></tr>
+<tr><td>Semi-pro 1/4" 4-track</td><td class="r">3¾ · 7½ · 15 ips</td><td class="r">~31 Hz, +6 dB</td><td class="r">-60 dBFS</td><td>home studio: bump forte, più wow, fruscio udibile</td></tr>
+<tr><td>Cassette 4-track</td><td class="r">15/16 · 1⅞ · 3¾ ips</td><td class="r">~30 Hz, +5 dB</td><td class="r">-52 dBFS</td><td>acuti tagliati sopra circa 9 kHz, oscillazione, saturazione precoce</td></tr></table>
+<p>Il wow e il flutter misurati vanno da circa 0,015 % / 0,02 % di picco (Mastering) a 0,08 % / 0,09 % (Cassette). L'head bump cambia con la velocità: a Half la sua frequenza si dimezza, a Double raddoppia.</p>
+<div class="tip">Una sola macchina per tutto il mix suona più coerente di sette macchine diverse sulle tracce. Per le prove usa le frecce ◀ ▶ della macchina con la riproduzione in corso: Auto Gain tiene lo stesso volume.</div>
+
+<h2 id="record">8. RECORD: Input, Drive, Bias</h2>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Input</td><td class="r">-24 … +24 dB (0)</td><td>Livello in ingresso alla macchina, prima dell'EQ e del compressore in posizione Pre Tape.</td></tr>
+<tr><td>Drive</td><td class="r">-12 … +18 dB (0)</td><td>Livello sul nastro. <b>0 dB = 0 VU a -18 dBFS</b>: un segnale che in media sta a -18 dBFS arriva sul nastro a 0 VU. Più Drive, più saturazione e compressione dei picchi. Con Auto Gain acceso il volume d'uscita resta lo stesso.</td></tr>
+<tr><td>Bias</td><td class="r">UNDER 100 % … CAL … OVER 100 % (CAL)</td><td>Bias di registrazione. <b>CAL</b> è il valore tarato. Verso UNDER: più brillante, più distorsione (seconda armonica e ciclo d'isteresi più larghi), satura prima. Verso OVER: più pulito, più scuro, fino a 2 dB di spazio in più.</td></tr></table>
+<p>Come sul nastro vero, prima di saturare il nastro registra in modo quasi lineare; poi la curva si piega, gli acuti per primi (per l'enfasi di registrazione) e i picchi si arrotondano. Il VU in modalità <b>TAPE</b> mostra il livello sul nastro dopo il Drive; la spia <b>SAT</b> si accende quando il nastro comprime più di 1 dB. Il punto in cui succede dipende da macchina, nastro, velocità e Bias: per questo conviene regolare il Drive a orecchio, guardando la spia e la barra TAPE della riga SATURATION.</p>
+
+<h2 id="transport">9. TRANSPORT: Wow &amp; Flutter, Noise</h2>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Wow &amp; Flutter</td><td class="r">0 … 200 % (100)</td><td>Instabilità del trasporto. 100 % = la macchina come misurata, 0 % = perfettamente stabile, 200 % = il doppio. Il wow non è regolare (varia lentamente come su un trasporto vero) ed è <b>uguale su tutti i canali</b>, così l'immagine stereo non si muove.</td></tr>
+<tr><td>Noise</td><td class="r">0 … 200 % (0)</td><td>Fruscio del nastro. 0 % = silenzioso (predefinito), 100 % = il fruscio della macchina, alla velocità e con il nastro scelti. È <b>diverso per ogni canale</b>, come su un nastro vero; l'LFE non riceve fruscio.</td></tr></table>
+
+<h2 id="reproduce">10. REPRODUCE: Mix, Output</h2>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Mix</td><td class="r">SRC 0 … 100 % TAPE (100)</td><td>Da <b>SOURCE</b> (solo l'elettronica della macchina, senza nastro) a <b>TAPE</b>. Il percorso SOURCE è allineato nel tempo: puoi miscelare i due senza effetti di fase, e la latenza resta uguale a ogni posizione.</td></tr>
+<tr><td>Output</td><td class="r">-24 … +24 dB (0)</td><td>Livello d'uscita, dopo il modulo in posizione Post Tape. Il LED <b>OVL</b> si accende se l'uscita supera 0 dBFS.</td></tr></table>
+<p>A metà (50 %) Mix diventa una saturazione parallela: il preset <b>Parallel crush</b> spinge il nastro di 14 dB e lo miscela con la sorgente.</p>
+
+<h2 id="switches">11. Auto Gain, Econo, Active</h2>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Auto Gain</td><td class="r">Off / On (On)</td><td>Dopo il nastro toglie quello che il Drive ha aggiunto: il Drive cambia il colore, non il volume. Anche il fruscio scende quando alzi il Drive, come registrando più forte su un nastro vero. La lettura <b>AUTO GAIN</b> nel READOUT mostra la correzione.</td></tr>
+<tr><td>Econo</td><td class="r">Off / On (Off)</td><td>Più leggero sulla CPU: niente ciclo d'isteresi; stessa risposta in frequenza e stessa curva di saturazione. Utile con molte istanze o sui computer lenti.</td></tr>
+<tr><td>Active</td><td class="r">Off / On</td><td>Acceso e spento per i confronti A/B, con una dissolvenza breve (niente click). Spento, l'uscita è l'ingresso ritardato della stessa latenza: nessun salto di tempo. È diverso dal bypass della DAW, che resta disponibile.</td></tr></table>
+
+<h2 id="eq">12. EQ da console</h2>
+<p>Un EQ a tre bande con passa-alto, in stile console. Si accende con <b>ON</b>; spento, le sue manopole si attenuano.</p>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>Modello</td><td class="r">A '76 / B '79 / C '82 (A)</td><td>Tre caratteri di console (vedi sotto).</td></tr>
+<tr><td>PRE / POST</td><td class="r">Pre Tape / Post Tape (Pre)</td><td><b>Pre Tape</b>: l'EQ va sul nastro, e le esaltazioni saturano di più. <b>Post Tape</b>: modella la riproduzione, senza cambiare quanto satura il nastro.</td></tr>
+<tr><td>HPF</td><td class="r">OFF (10) … 400 Hz</td><td>Filtro passa-alto; tutto a sinistra è spento.</td></tr>
+<tr><td>LOW · LOW FREQ</td><td class="r">±15 dB (0) · 30 … 450 Hz (100)</td><td>Shelf dei bassi.</td></tr>
+<tr><td>MID · MID FREQ · MID Q</td><td class="r">±15 dB (0) · 200 Hz … 8 kHz (1,5 k) · 0,3 … 4 (0,8)</td><td>Campana dei medi; Q più alto = più stretta.</td></tr>
+<tr><td>HIGH · HIGH FREQ</td><td class="r">±15 dB (0) · 1,5 … 16 kHz (8 k)</td><td>Shelf degli acuti.</td></tr></table>
+<table><tr><th>Modello</th><th>Carattere</th></tr>
+<tr><td>A '76</td><td>Q proporzionale: la campana si stringe quando alzi il guadagno; shelf dolci; passa-alto a 12 dB/ottava; un leggero colore del trasformatore</td></tr>
+<tr><td>B '79</td><td>shelf larghi con un piccolo ginocchio; passa-alto a due stadi, più ripido</td></tr>
+<tr><td>C '82</td><td>dolce e trasparente: shelf molto morbidi e campana più larga</td></tr></table>
+<div class="tip">Un trucco da studio: un po' di HIGH in <b>Pre Tape</b> e il Drive un filo più alto danno acuti più densi ma morbidi, perché il nastro li comprime; lo stesso HIGH in <b>Post Tape</b> dà acuti più aperti.</div>
+
+<h2 id="comp">13. Compressore e limiter</h2>
+<p>Un compressore da console con il suo limiter, collegato su tutti i canali (un solo guadagno, così l'immagine stereo e il surround non si spostano; l'LFE non lo comanda). Si accende con <b>ON</b>.</p>
+<table><tr><th>Comando</th><th>Valori</th><th>Cosa fa</th></tr>
+<tr><td>COMP / LIMIT</td><td class="r">Compressor / Limiter (Comp)</td><td><b>Compressor</b>: rilevatore RMS (circa 8 ms), soft knee di 6 dB, Ratio dalla manopola. <b>Limiter</b>: rilevatore di picco, ratio 20:1, ginocchio stretto, attack al massimo di 0,3 ms (la manopola Ratio non conta).</td></tr>
+<tr><td>PRE / POST</td><td class="r">Pre Tape / Post Tape (Pre)</td><td><b>Pre Tape</b>: il nastro satura quello che gli dà il compressore. <b>Post Tape</b>: il compressore controlla l'uscita del nastro.</td></tr>
+<tr><td>Threshold</td><td class="r">-40 … 0 dB (-18)</td><td>Soglia.</td></tr>
+<tr><td>Ratio</td><td class="r">1 … 20 : 1 (3)</td><td>Rapporto di compressione.</td></tr>
+<tr><td>Attack</td><td class="r">0,1 … 100 ms (10)</td><td>Tempo d'attacco.</td></tr>
+<tr><td>Release</td><td class="r">20 … 2000 ms (200)</td><td>Tempo di rilascio.</td></tr>
+<tr><td>Makeup</td><td class="r">0 … +24 dB (0)</td><td>Guadagno di compensazione.</td></tr>
+<tr><td>Mix</td><td class="r">DRY 0 … 100 % WET (100)</td><td>Compressione parallela: miscela tra segnale non compresso e compresso.</td></tr></table>
+<p>La colonna <b>GR</b> accanto alle manopole e la barra <b>COMP</b> della riga dei meter mostrano la riduzione di guadagno (fino a 20 dB).</p>
+<div class="fig small"><img src="shots/nastro-small-it.jpg"><i>Con SCOPE spento resta una sola unità, più grande (qui il preset Mix bus glue + comp, con il compressore acceso).</i></div>
+
+<h2 id="meters">14. Misuratori</h2>
+<table><tr><th>Misuratore</th><th>Cosa mostra</th></tr>
+<tr><td>IN / OUT</td><td>Picco d'ingresso e d'uscita in dBFS (da -48 a +3), con il valore numerico e il picco tenuto 1,5 s</td></tr>
+<tr><td>VU · TAPE</td><td>Livello sul nastro, dopo il Drive, con balistica VU (300 ms): 0 VU = -18 dBFS con Drive 0</td></tr>
+<tr><td>VU · OUT</td><td>Livello d'uscita, con la stessa taratura (0 VU = -18 dBFS)</td></tr>
+<tr><td>VU · GR</td><td>Riduzione: a sinistra quella del nastro, a destra quella del compressore (la lancetta parte da 0 VU e scende)</td></tr>
+<tr><td>Spia SAT</td><td>Si accende quando il nastro comprime più di 1 dB</td></tr>
+<tr><td>TAPE vs IN</td><td>Quanto il nastro alza o abbassa quattro bande rispetto all'ingresso: LOW (20-200 Hz), MID (200 Hz-2 kHz), HIGH (2-8 kHz), AIR (8-20 kHz); un LED ogni 1,2 dB, fino a ±6 dB. Mostra l'head bump e la perdita degli acuti</td></tr>
+<tr><td>SATURATION</td><td>TAPE: compressione del nastro (0-12 dB) · COMP: riduzione del compressore (0-20 dB) · PEAK: picco d'uscita (-30-0 dBFS)</td></tr>
+<tr><td>CORRELATION</td><td>Correlazione stereo d'uscita da -1 a +1, con BALANCE (L/R in dB) e WIDTH (quota di Side, in %)</td></tr>
+<tr><td>READOUT</td><td>AUTO GAIN (correzione in dB, o OFF), LATENZA in ms alla frequenza di campionamento attuale, velocità e nastro</td></tr>
+<tr><td>TAPE COUNTER</td><td>Minuti e secondi di nastro passati (avanza quando le bobine girano); RESET lo azzera</td></tr></table>
+<div class="fig small"><img src="shots/nastro-gr-it.jpg"><i>I VU in modalità GR (preset Kick and snare thump): nastro a sinistra, compressore a destra; sotto, la riga dei meter.</i></div>
+<div class="note">Le bobine girano solo quando arriva segnale (e si fermano circa 1,5 secondi dopo): a DAW ferma il nastro è fermo.</div>
+
+<h2 id="scope">15. NASTRO SCOPE</h2>
+<p>La seconda unità del rack mostra il suono in quattro modi (selettore <b>DISPLAY</b>) e da tre punti (sorgente <b>IN</b>, <b>OUT</b>, <b>Δ DELTA</b>). Si apre e si chiude con il tasto <b>SCOPE</b> nel piede.</p>
+<table><tr><th>Display</th><th>Cosa mostra</th></tr>
+<tr><td>STEREO</td><td>Goniometro M/S con persistenza del fosforo, correlazione degli ultimi 10 secondi, letture CORR e BALANCE</td></tr>
+<tr><td>WAVE</td><td>Forma d'onda dal vivo che scorre, 10 secondi, corsie L e R (con OUT l'ingresso resta in grigio dietro; DELTA è ingrandito 4 volte)</td></tr>
+<tr><td>SPECTRO</td><td>Spettrogramma lungo, 60 secondi, fosforo ambra</td></tr>
+<tr><td>SONO</td><td>Sonogramma dal vivo, 10 secondi, più dettagliato</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/nastro-stereo-it.jpg"><i>STEREO: goniometro e correlazione.</i></div><div class="fig"><img src="shots/nastro-wave-it.jpg"><i>WAVE: forma d'onda di 10 secondi.</i></div></div>
+<div class="fig small"><img src="shots/nastro-sono-it.jpg"><i>SONO: sonogramma dettagliato.</i></div>
+<div class="tip">Con la sorgente <b>Δ DELTA</b> lo SCOPE mostra solo quello che il nastro aggiunge o toglie: sul SONO vedi le armoniche nate dalla saturazione, sulla WAVE quanto il nastro arrotonda i picchi.</div>
+
+<h2 id="presets">16. Preset e memorie A B C D</h2>
+<p>Clic sul nome nel display per aprire il menu dei preset; le frecce ◀ ▶ scorrono Init, i preset di fabbrica e poi i tuoi. <b>Init</b> riporta tutti i comandi ai valori di partenza. Nel sottomenu <b>Feliciano Chiriaco</b> ci sono i sei preferiti dell'autore; gli altri sono nei menu dei loro gruppi. Un preset non cambia ACTIVE, così il confronto A/B resta com'è.</p>
+<div class="fig small"><img src="shots/nastro-presets-it.jpg"><i>Il menu dei preset con il sottomenu Feliciano Chiriaco.</i></div>
+<table><tr><th>Gruppo</th><th>Preset</th></tr>
+<tr><td>Mix bus</td><td><b>Glue on the mix</b> (Swiss a 15 ips, un filo di Drive: il mix sta insieme) · Warm mix bus (24 tracce, più Drive, acuti più morbidi) · Mix bus glue + comp (nastro dopo un compressore leggero 2:1)</td></tr>
+<tr><td>Mastering</td><td><b>Mastering tape</b> (2 tracce da mastering a 30 ips, trasparente, bassi ampi) · Mastering tape, warmer (lo stesso a 15 ips, acuti più morbidi)</td></tr>
+<tr><td>Batteria</td><td><b>Drum bus tape</b> (16 tracce spinto: transienti arrotondati, bassi pieni) · Kick and snare thump (24 tracce, compressione dopo il nastro) · Parallel crush (nastro spinto forte, a metà con la sorgente)</td></tr>
+<tr><td>Basso</td><td><b>Round bass</b> (8 tracce vintage: caldo, rotondo, sta nel mix)</td></tr>
+<tr><td>Voce</td><td><b>Vocal tape</b> (Swiss, Drive leggero, aria dall'EQ da console) · Vintage vocal (8 tracce a 7,5 ips: scura e densa)</td></tr>
+<tr><td>Chitarre e tastiere</td><td>Electric guitar tape (16 tracce, medi in avanti) · Keys in the room (4 tracce semi-pro: morbido, un po' di wow)</td></tr>
+<tr><td>Lo-fi</td><td><b>Cassette demo</b> (acuti tagliati, oscillazione, fruscio) · Worn cassette (cassetta a mezza velocità, tanto wow e fruscio) · Home 4-track (un disco fatto in camera)</td></tr></table>
+<p class="mu">In grassetto i preferiti del sottomenu Feliciano Chiriaco.</p>
+<h3>I tuoi preset</h3>
+<p>In fondo al menu scrivi un nome e premi <b>Salva</b>. Per sostituirne uno, scrivi lo stesso nome e conferma con un secondo clic su «Sostituisci?»; per eliminarlo, apri <b>I miei preset</b>, clic su × e poi su «Elimina?». I nomi dei preset di fabbrica sono riservati. I tuoi preset sono in un file condiviso: li trovi in tutte le istanze e in tutti i progetti.</p>
+<h3>Memorie A B C D</h3>
+<p>Quattro memorie per confrontare regolazioni diverse sulla stessa traccia. Ogni memoria si salva da sola quando passi a un'altra: regola in A, passa a B e prova un'altra macchina, torna ad A per confrontare. Le memorie si salvano con il progetto della DAW.</p>
+
+<h2 id="multi">17. Multicanale: formati e ordine dei canali</h2>
+<p>NASTRO prende il formato dalla traccia: mono, stereo, quad, 5.1, 7.1, 7.1.4 e fino a 16 canali discreti, con lo stesso numero di canali in ingresso e in uscita. Ogni canale ha il suo nastro; il trasporto (wow e flutter) è uno solo per tutti, come su una macchina multitraccia vera, mentre il fruscio è diverso per canale. L'LFE passa dal nastro come gli altri canali, ma senza fruscio e senza comandare il compressore.</p>
+<p>Con 5.1, 7.1 e 7.1.4 conta l'<b>ordine</b> in cui i canali arrivano, che cambia da un ambiente all'altro. Il selettore nel piede (<b>I/O</b>, che con il surround diventa per esempio <b>IN FILM · OUT SMPTE</b>) apre un menu con due colonne: l'ordine in <b>ingresso</b> e quello in <b>uscita</b>.</p>
+<div class="fig small"><img src="shots/nastro-io-it.jpg"><i>Il selettore dell'ordine dei canali su una traccia 5.1.</i></div>
+<table><tr><th>Ordine</th><th>5.1</th><th>7.1</th><th>Dove si usa</th></tr>
+<tr><td>SMPTE / ITU</td><td>L R C LFE Ls Rs</td><td>L R C LFE Ls Rs Lrs Rrs</td><td>la maggior parte delle DAW, WAV, Logic, REAPER</td></tr>
+<tr><td>Film / Pro Tools</td><td>L C R Ls Rs LFE</td><td>L C R Ls Rs Lrs Rrs LFE</td><td>Pro Tools, cinema, molti sistemi di post-produzione</td></tr>
+<tr><td>DTS</td><td>L R Ls Rs C LFE</td><td>L R Ls Rs C LFE Lrs Rrs</td><td>master e file DTS</td></tr>
+<tr><td>AAC / MPEG</td><td>C L R Ls Rs LFE</td><td>C L R Ls Rs Lrs Rrs LFE</td><td>AAC, MPEG-4</td></tr></table>
+<p>Nel 7.1.4 le quattro alte seguono le otto del 7.1 (Ltf Rtf Ltr Rtr). Dentro NASTRO l'ordine è sempre SMPTE: se ingresso e uscita sono diversi, NASTRO fa anche la <b>conversione</b> da un ordine all'altro. Con mono, stereo e quad non serve nessuna scelta.</p>
+
+<h2 id="daw">18. NASTRO nella DAW</h2>
+<ul>
+<li><b>Latenza</b>: il nastro lavora sovracampionato, quindi NASTRO dichiara una piccola latenza e la DAW la compensa da sola. Resta la stessa con ACTIVE spento, con Mix su SOURCE e con il bypass della DAW, così non ci sono salti di tempo.</li>
+<li>Tutti i parametri sono <b>automatizzabili</b>; con il mouse sulla manopola, la DAW registra l'inizio e la fine di ogni gesto.</li>
+<li>Lo stato (parametri, memorie, preset, modalità dei VU, SCOPE, ordine dei canali) si salva con il progetto.</li>
+</ul>
+<table><tr><th>Frequenza di campionamento</th><th>Sovracampionamento</th><th>Latenza</th></tr>
+<tr><td>44,1 kHz</td><td>4x</td><td class="r">137 campioni (3,1 ms)</td></tr>
+<tr><td>48 kHz</td><td>4x</td><td class="r">144 campioni (3,0 ms)</td></tr>
+<tr><td>88,2 / 96 kHz</td><td>2x</td><td class="r">209 / 224 campioni (2,4 / 2,3 ms)</td></tr>
+<tr><td>176,4 / 192 kHz</td><td>nessuno</td><td class="r">353 / 384 campioni (2,0 ms)</td></tr></table>
+<p>La lettura <b>LATENZA</b> nel READOUT mostra il valore attuale.</p>
+<h3>Nomi e cartelle</h3>
+<table><tr><th>Formato</th><th>Nome</th></tr>
+<tr><td>Audio Unit</td><td>FCP Plugins › FCP NASTRO (<code>aufx Nstr Fcpl</code>)</td></tr>
+<tr><td>VST3</td><td>FCP NASTRO, produttore FCP Plugins</td></tr></table>
+<h3>Logic Pro</h3>
+<p>Audio FX › Audio Units › FCP Plugins › FCP NASTRO, in versione <b>Stereo</b>, <b>Dual Mono</b> o multicanale sulle tracce surround. NASTRO è stato provato in Logic Pro.</p>
+<h3>REAPER</h3>
+<p>Si trova come <b>VST3: FCP NASTRO (FCP Plugins)</b> e <b>AU: FCP NASTRO (FCP Plugins)</b>. NASTRO è stato provato in REAPER in VST3 e in AU. Su una traccia con più di 2 canali imposta il numero di canali della traccia e i pin del plugin: NASTRO usa lo stesso numero di canali in ingresso e in uscita.</p>
+<h3>Altre DAW</h3>
+<p>Ableton Live e le altre DAW non sono ancora state provate con NASTRO: dovrebbero trovarlo nella cartella <b>FCP Plugins</b> come ogni VST3 o AU. Se qualcosa non va, scrivi a Feliciano.</p>
+<h3>Ordine dei parametri</h3>
+<p>Per i controller a banchi di otto manopole i parametri sono in quest'ordine: Active, Machine, Speed, Tape, Drive, Bias, Mix, Noise · Wow &amp; Flutter, Econo, Auto Gain, Input, Output, EQ, EQ Model, EQ Position · HPF, Low Gain, Low Freq, Mid Gain, Mid Freq, Mid Q, High Gain, High Freq · Comp, Comp Position, Comp Mode, Threshold, Ratio, Attack, Release, Makeup · Comp Mix.</p>
+
+<h2 id="keys">19. Mouse e tastiera</h2>
+<table><tr><th>Gesto</th><th>Effetto</th></tr>
+<tr><td>Trascina su/giù</td><td>gira la manopola</td></tr>
+<tr><td>Maiusc (o ⌘) + trascina</td><td>regolazione fine</td></tr>
+<tr><td>Rotella del mouse</td><td>passi piccoli; con Maiusc ancora più fini</td></tr>
+<tr><td>Doppio clic sulla manopola</td><td>torna al valore iniziale</td></tr>
+<tr><td>Clic sul valore</td><td>scrivi il numero: accetta «2.8k», «2,8 kHz», «-3 dB», «off» (il minimo, per l'HPF spento), «cal» (Bias tarato), «under 30»; Invio conferma, Esc annulla</td></tr>
+<tr><td>Frecce ◀ ▶ della macchina</td><td>macchina precedente o successiva; clic sul nome: menu delle macchine</td></tr>
+<tr><td>B (o barra spaziatrice)</td><td>ACTIVE acceso/spento, quando la finestra di NASTRO ha il focus</td></tr>
+<tr><td>Clic sul logo</td><td>Informazioni su NASTRO</td></tr></table>
+<div class="note">Quando la finestra di NASTRO ha il focus, la <b>barra spaziatrice</b> accende e spegne NASTRO invece di avviare la DAW. Per avviare la riproduzione clicca prima su una zona della DAW.</div>
+
+<h2 id="recipes">20. Ricette</h2>
+<h3>Colla sul mix</h3>
+<p>Preset Glue on the mix. Swiss 1/2" 2-track a 15 ips, nastro Classic, Drive +1…+3 dB, Auto Gain acceso, Wow &amp; Flutter 50-100 %, Noise 0. Il VU TAPE deve ballare attorno a 0 VU; la spia SAT si accende solo sui colpi più forti.</p>
+<h3>Master su nastro</h3>
+<p>Preset Mastering tape. Mastering 1/2" 2-track a 30 ips, Drive 0…+2 dB, Wow &amp; Flutter 40 % o meno. Per un suono più caldo, Speed Half (15 ips). Metti NASTRO prima del limiter.</p>
+<h3>Bus di batteria</h3>
+<p>Preset Drum bus tape. Studio 2" 16-track, nastro Vintage, Drive +6…+10 dB: i transienti si arrotondano e i bassi si gonfiano. Per tenere l'attacco, Mix 60-80 % oppure il preset Parallel crush.</p>
+<h3>Voce</h3>
+<p>Preset Vocal tape. Drive +2…+4 dB, EQ modello B '79 in Post Tape con HPF 80 Hz e HIGH +2 dB a 10 kHz. Per una voce più scura e densa, Vintage vocal.</p>
+<h3>Demo su cassetta</h3>
+<p>Preset Cassette demo o Worn cassette. Wow &amp; Flutter 130-200 %, Noise 80-140 %, Speed Half per l'effetto più consumato. Su un solo elemento del mix (un pad, una batteria campionata) funziona meglio che su tutto il brano.</p>
+
+<h2 id="faq">21. Domande frequenti</h2>
+<h4>Non sento differenza.</h4>
+<p>Controlla che ACTIVE sia acceso, che ci sia un'email (altrimenti NASTRO lascia passare l'audio) e che Mix sia verso TAPE. Con Auto Gain acceso la differenza è di colore, non di volume: alza il Drive, prova una macchina più colorata (Studio 16-track, Cassette) o guarda TAPE vs IN e il SONO in DELTA.</p>
+<h4>Il suono è troppo distorto.</h4>
+<p>Abbassa Drive o Input; prova il nastro High Output, Bias verso OVER o Speed Double. Se l'EQ è in Pre Tape con molte esaltazioni, spostalo in Post Tape.</p>
+<h4>Il suono oscilla o è stonato.</h4>
+<p>È il wow &amp; flutter: abbassa Wow &amp; Flutter (0 % = trasporto perfetto). Le macchine Semi-pro e Cassette ne hanno di più.</p>
+<h4>Sento un fruscio.</h4>
+<p>Noise è sopra 0 %: riportalo a 0. Il predefinito è silenzioso.</p>
+<h4>Il plugin usa molta CPU.</h4>
+<p>Accendi ECONO su alcune istanze: niente ciclo d'isteresi, stessa risposta e stessa curva di saturazione.</p>
+<h4>La finestra è vuota su Windows.</h4>
+<p>Aggiorna Windows (componente WebView2). L'audio e i controlli della DAW funzionano comunque.</p>
+<h4>La DAW non trova NASTRO.</h4>
+<p>Ripeti la scansione dei plugin. Sul Mac: Audio Unit in /Library/Audio/Plug-Ins/Components, VST3 in /Library/Audio/Plug-Ins/VST3. Su Windows: C:\Program Files\Common Files\VST3. Su Linux: ~/.vst3.</p>
+
+<h2 id="credits">22. Licenza, privacy e crediti</h2>
+<p><b>FCP NASTRO</b> · ideazione, sviluppo e suono di Feliciano Chiriaco (Feliciano Chiriaco Plugins), con MID SIDE APS. Software libero e open source con licenza <b>GNU Affero General Public License versione 3</b> (AGPL-3.0-only): puoi usarlo per qualsiasi scopo, anche per uscite commerciali, studiarlo e condividerlo; se lo modifichi e lo distribuisci, le modifiche vanno rilasciate con la stessa licenza mantenendo i crediti. Il codice sorgente si scarica dalla pagina di NASTRO.</p>
+<p><b>Privacy.</b> NASTRO invia solo l'email, un codice casuale del computer, la versione, il sistema operativo e la lingua, per registrare l'uso e controllare la donazione. L'audio non lascia mai il computer. L'email entra nella mailing list FCP; ogni email ha il link per disiscriversi.</p>
+<p><b>Sostegno.</b> NASTRO è gratuito e completo. Donazione suggerita a MID SIDE APS: 10 € per NASTRO, 30 € per tutti i software FCP. La donazione toglie solo l'attesa di 8 secondi della finestra di sostegno.</p>
+<p>Componenti di terzi: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK su Windows (BSD-3).</p>
+<p>NASTRO è un progetto originale e non è affiliato ad alcun altro produttore. Le macchine sono tarate su misure di registratori a nastro; i loro nomi descrivono il tipo di macchina, non un prodotto.</p>
+<p class="mu">Contatti e novità: felicianochiriaco.it · pagina di NASTRO: felicianochiriaco.it/software-nastro.html</p>
+
+<h2 id="history">23. Storia delle versioni</h2>
+<table><tr><th>Versione</th><th>Data</th><th>Novità</th></tr>
+<tr><td>1.0.0</td><td class="r">dicembre 2026</td><td>Prima versione: sette macchine, tre velocità, tre tipi di nastro, EQ da console e compressore Pre/Post Tape, 16 preset di fabbrica, multicanale fino a 7.1.4, NASTRO SCOPE. AU e VST3 per macOS; VST3 Beta per Windows e Linux.</td></tr></table>
+</body></html>

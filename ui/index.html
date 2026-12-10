@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FCP NASTRO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- FCP NASTRO - pannello a bobine nella struttura di HOMER e SISSY: due unita' rack, NASTRO (piastra con bobine e VU,
+     elettronica, riga dei meter, moduli EQ e COMP) e NASTRO SCOPE (si puo' chiudere).
+     Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only -->
+<div id="stage"><div id="rack">
+  <div class="unit" id="u1">
+  <div class="ear left"><i class="screw"></i><i class="screw"></i></div>
+  <div class="ear right"><i class="screw"></i><i class="screw"></i></div>
+  <div class="face">
+  <div id="deck">
+    <header>
+      <div class="brand"><img src="logo.svg" alt="NASTRO"><span>FELICIANO CHIRIACO PLUGINS</span></div>
+      <div class="plate" id="presetPlate"><button class="arrow" data-step="-1">&#9664;</button><div class="pname" id="presetName">Init</div><button class="arrow" data-step="1">&#9654;</button></div>
+      <div class="levels" id="levels"></div>
+      <div class="mem" id="mem"></div>
+      <div class="power"><i class="led on" id="powerLed"></i><button class="pbtn on" id="activeBtn">ACTIVE</button></div>
+    </header>
+    <canvas id="reels" width="2560" height="620"></canvas>
+    <div id="vusel"></div>
+  </div>
+  <section id="elec"></section>
+  <section id="meterRow">
+    <div class="mcell"><div class="mlabel">TAPE vs IN</div><div class="ladder" id="ladder"></div></div>
+    <div class="mcell wide"><div class="mlabel">SATURATION</div>
+      <div class="hbar" id="barTape"><b>TAPE</b><div class="hseg"></div><em>0.0</em></div>
+      <div class="hbar" id="barComp"><b>COMP</b><div class="hseg"></div><em>0.0</em></div>
+      <div class="hbar" id="barHead"><b>PEAK</b><div class="hseg"></div><em>-inf</em></div>
+    </div>
+    <div class="mcell"><div class="mlabel">CORRELATION</div><div class="corr"><i id="corrDot"></i><span>-1</span><span>0</span><span>+1</span></div>
+      <div class="mlabel small" id="balRead">BALANCE 0.0 dB</div><div class="mlabel small" id="widthRead">WIDTH 0 %</div></div>
+    <div class="mcell"><div class="mlabel">READOUT</div><div class="mlabel small" id="matchRead">AUTO GAIN 0.0 dB</div>
+      <div class="mlabel small" id="latRead">LATENCY 3 ms</div><div class="mlabel small" id="ipsRead">15 IPS</div></div>
+    <div class="mcell"><div class="mlabel">TAPE COUNTER</div><div class="counter" id="counter"></div><button class="tiny" id="counterReset">RESET</button></div>
+  </section>
+  <section id="mods">
+    <div class="mod" id="eqMod"></div>
+    <div class="mod" id="compMod"></div>
+  </section>
+  <footer>
+    <span class="maker"><svg class="fcpbadge" viewBox="-2 -2 540 226" aria-label="FCP"><defs><mask id="fcpm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="620" height="300"><rect x="-40" y="-40" width="620" height="300" fill="#fff"/><rect x="-40" y="95" width="620" height="11" fill="#000"/></mask></defs><g mask="url(#fcpm)" fill="none" stroke="currentColor" stroke-width="44"><path d="M22 200V22H140M22 108H120"/><path d="M152.2 42A78 78 0 1 0 152.2 158" transform="translate(168 0)"/><path d="M22 200V22H92A43 43 0 0 1 92 108H22" transform="translate(360 0)"/></g></svg>TAPE MACHINE</span>
+    <span id="help">&nbsp;</span>
+    <span class="fright"><button id="ioBtn" class="tiny io"></button><button id="langBtn" class="tiny lang"></button><button id="scopeBtn" class="tiny">SCOPE</button><span id="ver">NASTRO 1.0</span></span>
+  </footer>
+  </div>
+  </div>
+  <div class="unit" id="u2">
+    <div class="ear left"><i class="screw"></i></div>
+    <div class="ear right"><i class="screw"></i></div>
+    <div class="face">
+      <div class="scctl">
+        <div class="sctitle">NASTRO<b>SCOPE</b></div>
+        <div id="scopeSel"></div>
+        <div class="srcsel" id="scopeSrc"></div>
+      </div>
+      <div class="screen"><canvas id="scope" width="2148" height="407"></canvas></div>
+    </div>
+  </div>
+</div></div>
+<div id="tip"></div>
+<script src="presets-data.js"></script>
+<script src="scope.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+</body>
+</html>
