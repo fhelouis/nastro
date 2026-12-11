@@ -754,7 +754,7 @@ function fakeMeters(s) {  // prova nel browser: una frase musicale finta
   METERS.outVu = [METERS.outPeakDb - 6, METERS.outPeakDb - 7];
 }
 
-// ---------------------------------------------------------------- riga dei meter (come la riga bassa di HOMER e SISSY)
+// ---------------------------------------------------------------- riga dei meter (come la riga bassa di HOMER e DESY)
 // TAPE vs IN: quanto il nastro alza o abbassa ogni banda rispetto all'ingresso (bump dei bassi, perdita degli acuti),
 // dagli stessi campioni dello scope; SATURATION: compressione del nastro, riduzione del compressore, picco d'uscita;
 // CORRELATION, BALANCE e WIDTH dell'uscita; READOUT: guadagno automatico, latenza, velocita'; TAPE COUNTER.

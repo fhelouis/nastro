@@ -1,4 +1,4 @@
-# FCP NASTRO · brand kit (10/12/2026), nello stile dei plugin FCP (BODY, DHRON, HUMAN, SHAPEZ, PRECISION, HOMER, SISSY):
+# FCP NASTRO · brand kit (10/12/2026), nello stile dei plugin FCP (BODY, DHRON, HUMAN, SHAPEZ, PRECISION, HOMER, DESY):
 # simbolo disegnato a sinistra, logotipo a tratto continuo arrotondato, riga di famiglia "FELICIANO CHIRIACO PLUGINS".
 # NASTRO e' un registratore a bobine. Simbolo: due bobine affiancate (anello, tre finestre, mozzo) e il nastro che scende
 # dalle bobine e passa sotto la testina. Nel logotipo la O e' una piccola bobina con mozzo e tre razze.
