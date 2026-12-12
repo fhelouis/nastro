@@ -1,5 +1,5 @@
 // FCP NASTRO - registratore a nastro con EQ da console e compressore.
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 //
 // Catena (per canale): Input -> [console: EQ e compressore, prima o dopo il nastro] -> nastro -> Output.
 // Il nastro:

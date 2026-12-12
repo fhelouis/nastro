@@ -21,7 +21,7 @@ for g in src['groups']:
         vals = ', '.join(f'{{{cstr(k)}, {v}}}' for k, v in it['p'].items())
         rows.append(f'        {{{cstr(it["name"])}, {cstr(g["name"][0])}, {cstr(it["d"][0])}, {"true" if it.get("fc") else "false"}, {{{vals}, {{nullptr, 0}}}}}},')
 h = '''// FCP NASTRO - preset di fabbrica. FILE GENERATO da tools/gen-presets.py (sorgente: presets.json): non modificarlo a mano.
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 #pragma once
 #include <cstddef>
 #include <string>

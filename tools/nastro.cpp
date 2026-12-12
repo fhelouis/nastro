@@ -5,7 +5,7 @@
 //   nastro suite [--<id> valore ...] [--fast] [--sr 48000]
 //                                       le stesse misure di tools/refmeasure (JSON): armoniche e guadagno da -30 a
 //                                       +12 dBFS a 100 Hz, 1 kHz e 5 kHz, risposta a -20 e -6 dBFS, rumore, wow, inviluppo
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

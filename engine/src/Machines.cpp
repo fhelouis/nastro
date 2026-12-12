@@ -1,7 +1,7 @@
 // FCP NASTRO - le macchine. Valori tarati da tools/refmeasure/fit.py sulle misure di registratori a nastro
 // (misure/riferimenti): risposta a -20 dBFS, armoniche e compressione da -24 a +12 dBFS a 100 Hz, 1 kHz e 5 kHz.
 // I nomi descrivono il tipo di macchina, non un prodotto.
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 #include "nastro/Nastro.h"
 
 namespace nastro {

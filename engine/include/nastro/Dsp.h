@@ -1,5 +1,5 @@
 // FCP NASTRO - blocchi DSP di base: biquad, smussatura, pesatura K (BS.1770).
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 #pragma once
 #include <algorithm>
 #include <cmath>

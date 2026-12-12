@@ -5,7 +5,7 @@ FCP NASTRO, the tape machine by Feliciano Chiriaco Plugins (AU / VST3, Mac; Wind
 Part of **Feliciano Chiriaco Plugins (FCP)** · https://felicianochiriaco.it/software-nastro.html · all FCP software: **FCP Factory** (https://felicianochiriaco.it/software-factory.html).
 
 ## License
-GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP NASTRO are not licensed as trademarks.
+GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7 (see `NOTICE.txt`): visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP NASTRO are not licensed as trademarks.
 
 ## Notes
 - This repository contains the source code only, published without the private development history.
