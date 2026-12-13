@@ -1,7 +1,7 @@
 #!/bin/bash
 # FCP NASTRO: apre REAPER con NASTRO (VST3 su una traccia stereo, AU su una 5.1) e mostra le finestre del plugin.
 # Finche' REAPER resta aperto NASTRO usa un account di prova gia' registrato; chiudendo REAPER il tuo account torna com'era.
-# Va lanciato dal Terminale (fuori dal sandbox di Claude), dopo prova-mac.sh:  bash "NASTRO/tests/daw/finestra-mac.sh"
+# Va lanciato dal Terminale (non da un ambiente isolato), dopo prova-mac.sh:  bash "NASTRO/tests/daw/finestra-mac.sh"
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")/../.."

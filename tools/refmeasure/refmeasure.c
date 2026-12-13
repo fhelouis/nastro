@@ -6,7 +6,7 @@
 //   refmeasure "<nome>" [--set NOME=VAL ...] suite      tutte le misure, in JSON
 //   refmeasure "<nome>" [--set ...] thd FREQ             armoniche e guadagno da -30 a +12 dBFS
 //
-// Va lanciato fuori dalla sandbox di Claude (pannello Terminale): li' gli AU non si vedono.
+// Va lanciato dal Terminale, non da un ambiente isolato: li' gli AU non si vedono.
 // Alcuni plugin (IK) escono muti se si rendono subito: dopo l'Initialize si lascia girare il run loop (AU_WARM, 3 s).
 #include <AudioToolbox/AudioToolbox.h>
 #include <CoreFoundation/CoreFoundation.h>

@@ -2,7 +2,7 @@
 # FCP NASTRO: installa i plugin nel Mac, li fa validare da macOS (auval) e li prova in REAPER (VST3 e AU) su un segnale di
 # prova con Drive +6 dB e Wow 0; poi confronta i render di REAPER con quello della riga di comando (devono coincidere).
 # Durante la prova NASTRO usa un account di prova gia' registrato (niente email inviate); il tuo account torna com'era.
-# Va lanciato dal Terminale (fuori dal sandbox di Claude):  bash "NASTRO/tests/daw/prova-mac.sh"
+# Va lanciato dal Terminale (non da un ambiente isolato):  bash "NASTRO/tests/daw/prova-mac.sh"
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")/../.."

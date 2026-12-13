@@ -77,7 +77,7 @@ Unica sorgente `presets.json` (16 preset in gruppi). `make` lancia `tools/gen-pr
 - `engine/` motore C++17 senza dipendenze (`Nastro.h/.cpp`, `Machines.cpp`, `Dsp.h`, `Presets.h`, `Wav.h/.cpp`)
 - `plugin/` AU (API C) e VST3 (SDK di PRECISION), nucleo comune `NastroCore`, email obbligatoria (`Account`, condivisa
   con PRECISION e Factory)
-- `ui/` pannello a bobine; prova nel browser: configurazione `nastro-ui` in `.claude/launch.json` (segnale finto)
+- `ui/` pannello a bobine; prova nel browser: configurazione `nastro-ui` in `launch.json` (segnale finto)
 - `tools/refmeasure` misura dei riferimenti e taratura delle macchine; `misure/` risultati
 - `docs/manuale` manuali IT/EN e guide rapide (PDF con `genera-pdf.js`)
 - `installer/` pkg Mac, setup Windows (NSIS), archivio Linux
