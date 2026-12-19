@@ -379,5 +379,5 @@ private:
 
 BEGIN_FACTORY_DEF("FCP Plugins", "https://felicianochiriaco.it", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(kNastroUid), PClassInfo::kManyInstances, kVstAudioEffectClass, "FCP NASTRO",
-           0, "Fx|Distortion", "1.0.1", kVstVersionString, NastroVst::create)
+           0, "Fx|Distortion", "1.0.2", kVstVersionString, NastroVst::create)
 END_FACTORY

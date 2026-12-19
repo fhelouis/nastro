@@ -39,7 +39,7 @@ static NSString* const kMessagesUrl = @"https://felicianochiriaco.it/factory/mes
 // File condivisi dalle istanze del plugin: ~/Library/Application Support/FCP NASTRO/<nome>.json
 static NSString* storePath(NSString* name) {
     if (![name isEqualToString:@"lang"] && ![name isEqualToString:@"license"] && ![name isEqualToString:@"presets"] &&
-        ![name isEqualToString:@"msgseen"]) return nil;
+        ![name isEqualToString:@"msgseen"] && ![name isEqualToString:@"guide"]) return nil;
     // stessa cartella di account.json (FCP_NASTRO_DIR nelle prove)
     NSString* dir = [NSString stringWithUTF8String:nastro::account::dir().c_str()];
     if (!dir.length) return nil;

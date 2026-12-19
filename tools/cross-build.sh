@@ -36,7 +36,7 @@ SDK_COMMON=(
   public.sdk/source/vst/utility/stringconvert.cpp
 )
 [[ -f $VST3SDK/pluginterfaces/base/funknownimpl.cpp ]] && SDK_COMMON+=(pluginterfaces/base/funknownimpl.cpp)
-UI_FILES=(ui/index.html ui/style.css ui/app.js ui/about.js ui/scope.js ui/presets-data.js ui/logo-engraved.svg ui/logo.svg ui/symbol.svg)
+UI_FILES=(ui/index.html ui/style.css ui/guide.js ui/app.js ui/about.js ui/scope.js ui/presets-data.js ui/logo-engraved.svg ui/logo.svg ui/symbol.svg)
 
 # compila in parallelo (JOBS alla volta): righe "sorgente<TAB>oggetto<TAB>opzioni"; si ferma al primo errore
 compile_one() {

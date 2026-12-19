@@ -12,7 +12,7 @@ const PRICE = 10, PRICE_ALL = 30, NAG_S = 8;
 // impronta SHA-256 dell'email dell'autore (la stessa di PRECISION): l'autore e' sempre licenziato
 const OWNER_H = 'b4addd78e48686c38d096d9bbe0eb2fe59643d9ff2ea73c2535a062d78a8405c';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.1';
+let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.2';
 
 // nel browser (prova senza plugin): stesse funzioni con localStorage
 const B = {
@@ -226,4 +226,31 @@ async function autoSupporter() {
   let nagDue = !(LIC && LIC.licensed);
   if (nagDue) { try { nagDue = !(await B.nagState()); } catch (e) {} }
   if (nagDue && !window.__noNag) await showNag();
+  window.__fcpStartDone = true;
 })();
+
+// ---------------------------------------------------------------- guida a riquadri della prima apertura (guide.js, uguale in tutti i software FCP)
+// parte dopo l'email e la finestra di sostegno; si vede una volta (file guide.json), poi si riapre col ?.
+if (window.FCPGuide) {
+  const t0 = Date.now();
+  FCPGuide.init({
+    accent: 'var(--brass)', lang: () => IT ? 'it' : 'en',
+    load: () => store('guide'), save: v => storeSet('guide', v),
+    busy: () => !!document.querySelector('.ovl') || (!window.__fcpStartDone && Date.now() - t0 < 20000),
+    steps: [
+    { sel: null, t: ['Welcome to NASTRO', 'Benvenuto in NASTRO'], x: ['A tape machine: tape, console EQ and compressor, matched to measurements of real machines. Hover any control: what it does appears in the line at the bottom. The ? button opens this guide again.', 'Una macchina a nastro: nastro, EQ da console e compressore, tarati sulle misure di macchine vere. Passa sopra un comando: cosa fa compare nella riga in basso. Il pulsante ? riapre questa guida.'] },
+    { sel: '#presetPlate', t: ['Presets', 'Preset'], x: ['Arrows: previous and next preset. Click the name for the list, to save your own and to load the ones by genre.', 'Frecce: preset precedente e successivo. Clic sul nome per l\'elenco, per salvare i tuoi e caricare quelli per genere.'] },
+    { sel: '#mem', t: ['Memories A B C D', 'Memorie A B C D'], x: ['Four settings to compare in a click: choose a letter and change the knobs, then switch letter to hear the difference.', 'Quattro regolazioni da confrontare con un clic: scegli una lettera e cambia le manopole, poi passa a un\'altra lettera per sentire la differenza.'] },
+    { sel: '#levels', t: ['Levels', 'Livelli'], x: ['Input and output peak level in dBFS: yellow from -9, red from 0.', 'Livello di picco in ingresso e in uscita in dBFS: giallo da -9, rosso da 0.'] },
+    { sel: '.power', t: ['On / off', 'Acceso / spento'], x: ['Switches NASTRO on and off for A/B comparisons. The latency stays the same, so the DAW never jumps.', 'Accende e spegne NASTRO per i confronti A/B. La latenza resta uguale, la DAW non salta.'] },
+    { sel: '#reels', t: ['The reels', 'Le bobine'], x: ['They turn with the DAW and show the machine, the speed and the tape you chose.', 'Girano con la DAW e mostrano la macchina, la velocita\' e il nastro che hai scelto.'] },
+    { sel: '#elec', t: ['The electronics', 'L\'elettronica'], x: ['MACHINE, SPEED and TAPE choose the model. RECORD (Input, Drive, Bias) is how hard the tape is hit, TRANSPORT adds wow, flutter and hiss, REPRODUCE mixes source and tape. AUTO GAIN keeps the volume when you change Drive.', 'MACHINE, SPEED e TAPE scelgono il modello. RECORD (Input, Drive, Bias) e\' quanto si spinge il nastro, TRANSPORT aggiunge wow, flutter e fruscio, REPRODUCE mescola sorgente e nastro. AUTO GAIN tiene il volume quando cambi il Drive.'] },
+    { sel: '#meterRow', t: ['VU meters', 'VU meter'], x: ['Level on tape, output and gain reduction, with what the tape does to each band and how much it saturates.', 'Livello sul nastro, uscita e riduzione di guadagno, con quello che il nastro fa a ogni banda e quanto satura.'] },
+    { sel: '#mods', t: ['EQ and compressor', 'EQ e compressore'], x: ['A console EQ and a compressor, each before or after the tape (Pre Tape / Post Tape). The dot switches them on and off.', 'Un EQ da console e un compressore, ognuno prima o dopo il nastro (Pre Tape / Post Tape). Il punto li accende e li spegne.'] },
+    { sel: '#u2', t: ['NASTRO SCOPE', 'NASTRO SCOPE'], x: ['Stereo goniometer and correlation, waveform, spectrogram and sonogram. IN, OUT or DELTA choose what it shows.', 'Goniometro stereo e correlazione, forma d\'onda, spettrogramma e sonogramma. IN, OUT o DELTA scelgono cosa mostrare.'] },
+    { sel: 'footer .fright', t: ['Format, language, scope', 'Formato, lingua, scope'], x: ['I/O sets the channel order for surround tracks, EN / IT changes the language, SCOPE shows or hides the second unit. ? opens this guide.', 'I/O sceglie l\'ordine dei canali per le tracce surround, EN / IT cambia la lingua, SCOPE mostra o nasconde la seconda unita\'. ? riapre questa guida.'] },
+    { sel: '.brand', t: ['About and license', 'Informazioni e licenza'], x: ['Click the NASTRO logo for version, license and to support the project.', 'Clic sul logo di NASTRO per la versione, la licenza e per sostenere il progetto.'] }
+    ]
+  });
+  const gb = document.getElementById('guideBtn'); if (gb) gb.onclick = () => FCPGuide.open();
+}

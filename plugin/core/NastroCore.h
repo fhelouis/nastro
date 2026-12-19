@@ -18,7 +18,7 @@
 
 namespace nastro {
 
-constexpr const char* kNastroVersion = "1.0.1";
+constexpr const char* kNastroVersion = "1.0.2";
 
 class NastroCore {
 public:
